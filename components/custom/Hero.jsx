@@ -13,17 +13,14 @@ const HeroSection = () => {
     const imageElement = imageRef.current;
 
     const handleScroll = () => {
-      const scrollPosition = window.scrollY;
       const scrollThreshold = 100; // Adjust this value as needed
-
-      if (scrollPosition > scrollThreshold) {
-        imageElement.classList.add("scrolled");
-      } else {
-        imageElement.classList.remove("scrolled");
-      }
+      // toggle() only touches the element when the state actually changes
+      imageElement.classList.toggle("scrolled", window.scrollY > scrollThreshold);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    // passive: tells the browser this never blocks scrolling, so it can
+    // scroll smoothly without waiting for the handler
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
@@ -82,6 +79,9 @@ const HeroSection = () => {
                 src="/banner.jpeg"
                 width={1280 * 2}
                 height={720 * 2}
+                // The banner is at most 64rem (1024px) wide; this lets phones
+                // and laptops download a smaller copy instead of a 2560px one.
+                sizes="(max-width: 1024px) 100vw, 1024px"
                 alt="Shinkai dashboard preview"
                 className="w-full rounded-xl object-cover"
               />

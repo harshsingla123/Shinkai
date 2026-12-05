@@ -9,7 +9,10 @@ const ResumePage = async () => {
 
   return (
     <div className="w-full">
-      <ResumeBuilder initialContent={resume?.content} />
+      <ResumeBuilder
+        initialContent={resume?.content}
+        initialUpdatedAt={resume?.updatedAt}
+      />
     </div>
   );
 };

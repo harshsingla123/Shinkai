@@ -1,7 +1,6 @@
 "use client";
-import { deleteCoverLetter, getCoverLetters } from "@/actions/coverLetter";
-import useFetch from "@/hooks/use-fetch";
-import React, { useEffect, useState } from "react";
+import { deleteCoverLetter } from "@/actions/coverLetter";
+import React, { useState } from "react";
 import { format } from "date-fns";
 import { Eye, FileText, Loader2, PlusCircle, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -14,28 +13,21 @@ function formatCreatedAt(date) {
   return `Created ${format(new Date(date), "MMMM do, yyyy")}`;
 }
 
-const CoverLetterList = () => {
+const CoverLetterList = ({ initialCoverLetters = [] }) => {
+  // The page loads the list on the server and passes it in
+  const [coverLetters, setCoverLetters] = useState(initialCoverLetters);
   const [deletingId, setDeletingId] = useState(null);
   const [redirectingId, setRedirectingId] = useState(null);
   const [redirectingNew, setRedirectingNew] = useState(false);
   const router = useRouter();
-  const {
-    data: coverLetters,
-    loading: isFetching,
-    error,
-    fn: fetchCoverLetters,
-  } = useFetch(getCoverLetters);
-
-  useEffect(() => {
-    fetchCoverLetters();
-  }, []);
 
   const handleDelete = async (id) => {
     setDeletingId(id);
     try {
       await deleteCoverLetter(id);
       toast.success("Cover letter deleted");
-      await fetchCoverLetters();
+      // remove it here rather than reloading the whole list
+      setCoverLetters((letters) => letters.filter((letter) => letter.id !== id));
     } catch (error) {
       console.error("Error in handleDelete", error.message);
       toast.error("Failed to delete cover letter");
@@ -74,16 +66,6 @@ const CoverLetterList = () => {
       />
 
       <div className="w-full">
-        {isFetching ? (
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {Array.from({ length: 3 }).map((_, i) => (
-              <div
-                key={i}
-                className="h-48 animate-pulse rounded-xl border bg-muted/50"
-              />
-            ))}
-          </div>
-        ) : (
           <>
             {Array.isArray(coverLetters) && coverLetters.length > 0 ? (
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -163,7 +145,6 @@ const CoverLetterList = () => {
               </div>
             )}
           </>
-        )}
       </div>
     </div>
   );

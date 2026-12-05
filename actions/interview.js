@@ -172,27 +172,16 @@ export async function getAssessments() {
 
   if (!userId) throw new Error("Unauthorized");
 
-  const user = await db.user.findUnique({
-    where: {
-      clerkUserId: userId,
-    },
-  });
-
-  if (!user) throw new Error("User not found");
-
   try {
+    // All of the current user's assessments, oldest first. Filtering by the
+    // owner's Clerk id directly makes this a single query.
     const assessments = await db.assessment.findMany({
       where: {
-        userId: user.id,
+        user: { clerkUserId: userId },
       },
       orderBy: {
         createdAt: "asc",
       },
-      // EXPLAIN: This is a query to fetch all assessments for the current user.
-      // The orderBy clause is used to sort the results in ascending order of
-      // creation time. This means that the most recent assessment will be first
-      // in the list. The take clause is used to limit the results to 10
-      // assessments.
     });
 
     return assessments;

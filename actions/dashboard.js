@@ -6,7 +6,6 @@ import { generateText } from "@/lib/gemini";
 
 
 export const generateAIInsights = async (industry) => {
-  console.log("started generating insights");
   const prompt = `
         Analyze the current state of the ${industry} industry and provide insights in ONLY the following JSON format without any additional notes or explanations:
         {
@@ -29,11 +28,8 @@ export const generateAIInsights = async (industry) => {
 
   const text = await generateText(prompt);
 
-  console.log("text", text);
-
   const cleanedText = text.replace(/```(?:json)?\n?/g, "").trim();
 
-  console.log("finished generating insights", JSON.parse(cleanedText));
   return JSON.parse(cleanedText);
 };
 

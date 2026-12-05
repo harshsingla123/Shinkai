@@ -6,8 +6,16 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import useFetch from "@/hooks/use-fetch";
 import { getCoverLetter } from "@/actions/coverLetter";
-import MDEditor from "@uiw/react-md-editor";
+import dynamic from "next/dynamic";
 import PageHeader from "@/components/custom/PageHeader";
+
+// The markdown editor is a large package, so load it only when it's shown.
+const MDEditor = dynamic(() => import("@uiw/react-md-editor"), {
+  ssr: false,
+  loading: () => (
+    <div className="h-[800px] animate-pulse rounded-md border bg-muted/50" />
+  ),
+});
 
 const CoverLetter = () => {
   const [content, setContent] = useState("");

@@ -67,18 +67,12 @@ export async function getCoverLetter(id) {
   const { userId } = await auth();
   if (!userId) throw new Error("Unauthorized");
 
-  const user = await db.user.findUnique({
-    where: {
-      clerkUserId: userId,
-    },
-  });
-  if (!user) throw new Error("User not found");
-
   try {
-    const coverLetter = await db.coverLetter.findUnique({
+    // one query: match the letter and its owner together
+    const coverLetter = await db.coverLetter.findFirst({
       where: {
         id,
-        userId: user.id,
+        user: { clerkUserId: userId },
       },
     });
     return coverLetter;
@@ -92,17 +86,11 @@ export async function getCoverLetters() {
   const { userId } = await auth();
   if (!userId) throw new Error("Unauthorized");
 
-  const user = await db.user.findUnique({
-    where: {
-      clerkUserId: userId,
-    },
-  });
-  if (!user) throw new Error("User not found");
-
   try {
+    // one query: filter by the owner's Clerk id directly
     const coverLetters = await db.coverLetter.findMany({
       where: {
-        userId: user.id,
+        user: { clerkUserId: userId },
       },
       orderBy: { createdAt: "desc" }, // newest first
     });

@@ -13,14 +13,16 @@ import { GraduationCapIcon } from "lucide-react";
 import PageHeader from "@/components/custom/PageHeader";
 
 const InterviewPage = async () => {
-  // check if user is already onboarded
-  const { isOnboarded } = await getUserOnboardingStatus();
+  // The onboarding check and the assessments don't depend on each other,
+  // so fetch them at the same time instead of one after the other.
+  const [{ isOnboarded }, assessments] = await Promise.all([
+    getUserOnboardingStatus(),
+    getAssessments(),
+  ]);
 
   if (!isOnboarded) {
     redirect("/onboarding");
   }
-
-  const assessments = await getAssessments();
 
   return (
     <div className="w-full space-y-8">

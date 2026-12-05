@@ -10,7 +10,6 @@ const IndustryInsightsPage = async () => {
     redirect("/onboarding");
   }
   const insights = await getIndustryInsights();
-  console.log("insights from IndustryInsightsPage", insights);
 
   return (
     <div className="container mx-auto h-full">
