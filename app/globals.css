@@ -239,6 +239,26 @@
   }
 }
 
+/* ---------- Respect the OS "reduce motion" setting ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-image,
+  .hero-image.scrolled {
+    transform: none;
+    transition: none;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* ---------- Markdown editor: follow the app theme ---------- */
 
 .dark .w-md-editor,

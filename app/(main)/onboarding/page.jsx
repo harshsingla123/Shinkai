@@ -5,6 +5,8 @@ import { getUserOnboardingStatus } from "@/actions/user";
 import { redirect } from "next/navigation";
 import { industries } from "@/data/industries";
 
+export const metadata = { title: "Complete Your Profile" };
+
 const OnboardingPage = async () => {
   // check if user is already onboarded
 

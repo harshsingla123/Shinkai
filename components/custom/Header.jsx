@@ -8,44 +8,8 @@ import {
 import Image from "next/image";
 import { Button } from "../ui/button";
 import Link from "next/link";
-import {
-  ChevronDown,
-  FileText,
-  GraduationCap,
-  LayoutDashboard,
-  PenBox,
-  Sparkles,
-} from "lucide-react";
-import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-} from "../ui/dropdown-menu";
 import { checkUser } from "@/lib/checkUser";
-
-const growthTools = [
-  {
-    href: "/resume",
-    icon: FileText,
-    title: "Build Resume",
-    description: "ATS-friendly resume editor",
-  },
-  {
-    href: "/ai-cover-letter",
-    icon: PenBox,
-    title: "Cover Letter",
-    description: "Tailored letters in seconds",
-  },
-  {
-    href: "/interview",
-    icon: GraduationCap,
-    title: "Interview Prep",
-    description: "Mock quizzes and progress",
-  },
-];
+import HeaderNav from "./HeaderNav";
 
 const Header = async () => {
   await checkUser();
@@ -75,47 +39,7 @@ const Header = async () => {
           </Show>
 
           <Show when="signed-in">
-            <Button asChild variant="ghost">
-              <Link href="/dashboard">
-                <LayoutDashboard />
-                <span className="hidden md:inline">Industry Insights</span>
-              </Link>
-            </Button>
-
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button>
-                  <Sparkles />
-                  <span className="hidden md:inline">Growth Tools</span>
-                  <ChevronDown className="opacity-70" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-64 p-1.5">
-                <DropdownMenuLabel className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                  Growth Tools
-                </DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                {growthTools.map(({ href, icon: Icon, title, description }) => (
-                  <DropdownMenuItem
-                    key={href}
-                    asChild
-                    className="cursor-pointer gap-3 rounded-md p-2"
-                  >
-                    <Link href={href}>
-                      <span className="icon-tile size-8">
-                        <Icon className="size-4 text-primary" />
-                      </span>
-                      <span className="flex flex-col">
-                        <span className="text-sm font-medium">{title}</span>
-                        <span className="text-xs text-muted-foreground">
-                          {description}
-                        </span>
-                      </span>
-                    </Link>
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <HeaderNav />
 
             <div className="ml-1 flex items-center">
               <UserButton

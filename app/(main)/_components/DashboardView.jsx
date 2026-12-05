@@ -117,8 +117,10 @@ const DashboardView = ({ insights }) => {
           icon={OutlookIcon}
           iconClassName={outlookColor}
         >
-          <div className={`text-3xl font-bold tracking-tight ${outlookColor}`}>
-            {insights.marketOutlook}
+          <div
+            className={`text-3xl font-bold capitalize tracking-tight ${outlookColor}`}
+          >
+            {insights.marketOutlook.toLowerCase()}
           </div>
           <p className="text-xs text-muted-foreground">
             Next update {nextUpdateDistance}
@@ -133,8 +135,8 @@ const DashboardView = ({ insights }) => {
         </StatCard>
 
         <StatCard title="Demand Level" icon={ChartColumnStacked}>
-          <div className="text-3xl font-bold tracking-tight">
-            {insights.demandLevel}
+          <div className="text-3xl font-bold capitalize tracking-tight">
+            {insights.demandLevel.toLowerCase()}
           </div>
           <Progress
             value={demandLevel.value}
@@ -213,6 +215,13 @@ const DashboardView = ({ insights }) => {
                   iconType="circle"
                   iconSize={8}
                   wrapperStyle={{ fontSize: 12, paddingTop: 12 }}
+                  // keep min → median → max order (default sorts by name)
+                  itemSorter={(item) =>
+                    Object.keys(SALARY_COLORS).indexOf(item.dataKey)
+                  }
+                  formatter={(value) => (
+                    <span className="text-muted-foreground">{value}</span>
+                  )}
                 />
 
                 <Bar

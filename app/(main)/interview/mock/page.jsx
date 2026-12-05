@@ -5,6 +5,8 @@ import React from "react";
 import Quiz from "../../_components/Quiz";
 import PageHeader from "@/components/custom/PageHeader";
 
+export const metadata = { title: "Mock Interview" };
+
 const MockInterviewPage = () => {
   return (
     <div className="mx-auto w-full max-w-3xl space-y-8">
