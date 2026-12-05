@@ -105,13 +105,13 @@ const EntryForm = ({ type, entries, onChange }) => {
     <div className="space-y-4 w-full">
       <div className="space-y-4">
         {entries.map((item, index) => (
-          <Card key={index}>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">
-                {item.title} @ {item.organization}
+          <Card key={index} className="gap-3 bg-background/40 py-4">
+            <CardHeader className="flex flex-row items-start justify-between gap-3 px-4">
+              <CardTitle className="text-base font-semibold leading-snug">
+                {item.title}{" "}<span className="font-normal text-primary">@ {item.organization}</span>
               </CardTitle>
               <Button
-                variant="outline"
+                variant="ghost"
                 size="icon"
                 type="button"
                 onClick={() => handleDelete(index)}
@@ -119,8 +119,8 @@ const EntryForm = ({ type, entries, onChange }) => {
                 <X className="h-4 w-4" />
               </Button>
             </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground">
+            <CardContent className="px-4">
+              <p className="text-xs text-muted-foreground">
                 {item.current
                   ? `${item.startDate} - Present`
                   : `${item.startDate} - ${item.endDate}`}
@@ -134,12 +134,12 @@ const EntryForm = ({ type, entries, onChange }) => {
       </div>
 
       {isAdding && (
-        <Card>
+        <Card className="border-primary/30 bg-background/40">
           <CardHeader>
-            <CardTitle>Add {type}</CardTitle>
+            <CardTitle className="capitalize">Add {type}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <Input
                   placeholder="Title/Position"
@@ -147,7 +147,7 @@ const EntryForm = ({ type, entries, onChange }) => {
                   error={errors.title}
                 />
                 {errors.title && (
-                  <p className="text-sm text-red-500">{errors.title.message}</p>
+                  <p className="text-sm text-destructive">{errors.title.message}</p>
                 )}
               </div>
               <div className="space-y-2">
@@ -157,14 +157,14 @@ const EntryForm = ({ type, entries, onChange }) => {
                   error={errors.organization}
                 />
                 {errors.organization && (
-                  <p className="text-sm text-red-500">
+                  <p className="text-sm text-destructive">
                     {errors.organization.message}
                   </p>
                 )}
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-2 ">
                 <Input
                   type="month"
@@ -172,7 +172,7 @@ const EntryForm = ({ type, entries, onChange }) => {
                   error={errors.startDate}
                 />
                 {errors.startDate && (
-                  <p className="text-sm text-red-500">
+                  <p className="text-sm text-destructive">
                     {errors.startDate.message}
                   </p>
                 )}
@@ -185,7 +185,7 @@ const EntryForm = ({ type, entries, onChange }) => {
                   error={errors.endDate}
                 />
                 {errors.endDate && (
-                  <p className="text-sm text-red-500">
+                  <p className="text-sm text-destructive">
                     {errors.endDate.message}
                   </p>
                 )}
@@ -195,6 +195,7 @@ const EntryForm = ({ type, entries, onChange }) => {
             <div className="flex items-center space-x-2">
               <input
                 type="checkbox"
+                className="size-4 accent-primary"
                 id="current"
                 {...register("current")}
                 onChange={(e) => {
@@ -204,7 +205,7 @@ const EntryForm = ({ type, entries, onChange }) => {
                   }
                 }}
               />
-              <label htmlFor="current">Current {type}</label>
+              <label htmlFor="current" className="text-sm">Current {type}</label>
             </div>
 
             <div className="space-y-2">
@@ -215,14 +216,14 @@ const EntryForm = ({ type, entries, onChange }) => {
                 error={errors.description}
               />
               {errors.description && (
-                <p className="text-sm text-red-500">
+                <p className="text-sm text-destructive">
                   {errors.description.message}
                 </p>
               )}
             </div>
             <Button
               type="button"
-              variant="ghost"
+              variant="outline"
               size="sm"
               onClick={handleImproveDescription}
               disabled={isImproving || !watch("description")}
@@ -262,7 +263,7 @@ const EntryForm = ({ type, entries, onChange }) => {
       <div className="w-full">
         {!isAdding && (
           <>
-            <Button className="w-full" onClick={() => setIsAdding(true)}>
+            <Button type="button" variant="outline" className="w-full border-dashed text-muted-foreground hover:border-primary/50 hover:text-foreground" onClick={() => setIsAdding(true)}>
               <PlusCircle className="mr-2 h-4 w-4" />
               Add {type}
             </Button>

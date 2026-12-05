@@ -38,154 +38,220 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-brand-from: var(--brand-from);
+  --color-brand-to: var(--brand-to);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
 }
 
+/* Light theme: cool, airy neutrals with an ocean-blue accent */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --radius: 0.75rem;
+  --background: oklch(0.99 0.003 250);
+  --foreground: oklch(0.19 0.02 255);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card-foreground: oklch(0.19 0.02 255);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --popover-foreground: oklch(0.19 0.02 255);
+  --primary: oklch(0.56 0.13 215);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.96 0.008 250);
+  --secondary-foreground: oklch(0.25 0.02 255);
+  --muted: oklch(0.965 0.006 250);
+  --muted-foreground: oklch(0.52 0.02 255);
+  --accent: oklch(0.95 0.02 215);
+  --accent-foreground: oklch(0.25 0.04 240);
+  --destructive: oklch(0.58 0.22 27);
+  --border: oklch(0.91 0.01 250);
+  --input: oklch(0.9 0.01 250);
+  --ring: oklch(0.56 0.13 215);
+  --brand-from: oklch(0.62 0.13 205);
+  --brand-to: oklch(0.52 0.2 275);
+  --success: oklch(0.62 0.15 155);
+  --warning: oklch(0.72 0.15 75);
+  --chart-1: oklch(0.62 0.13 205);
+  --chart-2: oklch(0.52 0.2 275);
+  --chart-3: oklch(0.6 0.18 305);
+  --chart-4: oklch(0.65 0.15 160);
+  --chart-5: oklch(0.75 0.15 75);
+  --sidebar: oklch(0.985 0.003 250);
+  --sidebar-foreground: oklch(0.19 0.02 255);
+  --sidebar-primary: oklch(0.56 0.13 215);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.95 0.02 215);
+  --sidebar-accent-foreground: oklch(0.25 0.04 240);
+  --sidebar-border: oklch(0.91 0.01 250);
+  --sidebar-ring: oklch(0.56 0.13 215);
 }
 
+/* Dark theme: "deep sea" navy-black with an aqua → indigo accent */
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: oklch(0.145 0.014 255);
+  --foreground: oklch(0.97 0.005 250);
+  --card: oklch(0.18 0.016 255);
+  --card-foreground: oklch(0.97 0.005 250);
+  --popover: oklch(0.19 0.017 255);
+  --popover-foreground: oklch(0.97 0.005 250);
+  --primary: oklch(0.8 0.12 195);
+  --primary-foreground: oklch(0.18 0.03 240);
+  --secondary: oklch(0.24 0.018 255);
+  --secondary-foreground: oklch(0.97 0.005 250);
+  --muted: oklch(0.22 0.016 255);
+  --muted-foreground: oklch(0.7 0.02 255);
+  --accent: oklch(0.25 0.025 245);
+  --accent-foreground: oklch(0.97 0.005 250);
+  --destructive: oklch(0.68 0.19 22);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 13%);
+  --ring: oklch(0.8 0.12 195);
+  --brand-from: oklch(0.82 0.12 195);
+  --brand-to: oklch(0.66 0.17 275);
+  --success: oklch(0.74 0.15 160);
+  --warning: oklch(0.82 0.14 80);
+  --chart-1: oklch(0.8 0.12 195);
+  --chart-2: oklch(0.66 0.17 275);
+  --chart-3: oklch(0.72 0.15 305);
+  --chart-4: oklch(0.74 0.15 160);
+  --chart-5: oklch(0.82 0.14 80);
+  --sidebar: oklch(0.18 0.016 255);
+  --sidebar-foreground: oklch(0.97 0.005 250);
+  --sidebar-primary: oklch(0.8 0.12 195);
+  --sidebar-primary-foreground: oklch(0.18 0.03 240);
+  --sidebar-accent: oklch(0.25 0.025 245);
+  --sidebar-accent-foreground: oklch(0.97 0.005 250);
+  --sidebar-border: oklch(1 0 0 / 9%);
+  --sidebar-ring: oklch(0.8 0.12 195);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    scroll-behavior: smooth;
+  }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  ::selection {
+    @apply bg-primary/30 text-foreground;
   }
 }
 
+/* ---------- Ambient page background ---------- */
+
+/* Soft aqua/indigo glow behind the top of every page */
+.page-glow {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      60rem 30rem at 15% -10%,
+      color-mix(in oklch, var(--brand-from) 16%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      50rem 28rem at 90% -5%,
+      color-mix(in oklch, var(--brand-to) 14%, transparent),
+      transparent 70%
+    );
+}
+
+/* Faint grid that fades out toward the edges (landing hero) */
+.grid-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black, transparent);
+}
+
+/* ---------- Hero banner tilt ---------- */
+
 .hero-image-wrapper {
-  perspective: 1000px;
+  perspective: 1200px;
 }
 
 .hero-image {
-  /* transform: rotateX(20deg) scale(0.9) translateY(-50); */
-  transform: rotateX(15deg) scale(1);
-  transition: transform 0.5s ease-out;
+  transform: rotateX(18deg) scale(0.96);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
 .hero-image.scrolled {
-  transform: rotateX(0deg) scale(1) translateY(40px);
+  transform: rotateX(0deg) scale(1) translateY(24px);
 }
 
-.grid-background {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-      to right,
-      rgba(255, 255, 255, 0.1) 1px,
-      transparent 1px
-    ),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-  background-size: 50px 50px;
-  pointer-events: none;
-  z-index: -50;
-}
-
-.grid-background::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(circle, transparent, rgba(0, 0, 0, 0.9));
-  pointer-events: none;
-  z-index: -50;
-}
-
-/* @layer utilities {
-  .gradient {
-    @apply bg-gradient-to-b from-gray-400 via-gray-200 to-gray-600;
-  }
-
-  .gradient-title {
-    @apply gradient from-extrabold tracking-tighter text-transparent bg-clip-text pb-2 pr-2;
-  }
-} */
 @layer utilities {
-  .gradient {
-    @apply bg-gradient-to-b from-gray-400 via-gray-200 to-gray-600;
-  }
-
+  /* Large headings: soft foreground fade */
   .gradient-title {
-    @apply font-extrabold tracking-tighter  text-transparent bg-clip-text pb-2 pr-2;
-
-    /* Yahan pe gradient ka use karne ka alternative via nesting */
-    &.gradient {
-      @apply bg-gradient-to-b from-gray-400 via-gray-200 to-gray-600;
-    }
+    @apply font-bold tracking-tight text-transparent bg-clip-text pb-1;
+    background-image: linear-gradient(
+      to bottom right,
+      var(--foreground) 30%,
+      color-mix(in oklch, var(--foreground) 55%, transparent)
+    );
   }
+
+  /* Accent words: aqua → indigo */
+  .text-brand {
+    @apply text-transparent bg-clip-text;
+    background-image: linear-gradient(
+      100deg,
+      var(--brand-from),
+      var(--brand-to)
+    );
+  }
+
+  .bg-brand {
+    background-image: linear-gradient(
+      120deg,
+      var(--brand-from),
+      var(--brand-to)
+    );
+  }
+
+  /* Frosted surface for floating UI */
+  .glass {
+    @apply border bg-background/70 backdrop-blur-xl supports-[backdrop-filter]:bg-background/55;
+  }
+
+  /* Card that lifts slightly on hover */
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5;
+  }
+
+  /* Small rounded square holding an icon */
+  .icon-tile {
+    @apply inline-flex size-10 shrink-0 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary;
+  }
+}
+
+/* ---------- Markdown editor: follow the app theme ---------- */
+
+.dark .w-md-editor,
+.dark .wmde-markdown {
+  --color-canvas-default: var(--card);
+  --color-canvas-subtle: var(--muted);
+  --color-border-default: var(--border);
+  --color-fg-default: var(--foreground);
+  --color-fg-muted: var(--muted-foreground);
+}
+
+.w-md-editor {
+  border-radius: var(--radius) !important;
+  box-shadow: none !important;
+  border: 1px solid var(--border);
 }

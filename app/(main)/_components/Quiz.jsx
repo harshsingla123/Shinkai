@@ -14,9 +14,9 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { BarLoader } from "react-spinners";
 import { toast } from "sonner";
-import { Loader2 } from "lucide-react";
+import { ArrowRight, Brain, Lightbulb, Loader2 } from "lucide-react";
+import { Progress } from "@/components/ui/progress";
 import QuizResult from "./QuizResult";
 
 const Quiz = () => {
@@ -85,69 +85,97 @@ const Quiz = () => {
 
   // show result if quiz is completed
   if (resultData) {
-    return (
-      <div className=" h-screen">
-        <QuizResult result={resultData} onStartNew={startNewQuiz} />
-      </div>
-    );
+    return <QuizResult result={resultData} onStartNew={startNewQuiz} />;
   }
 
   if (generatingQuiz) {
-    return <BarLoader color="gray" width={"100%"} className="mx-auto mt-4" />;
+    return (
+      <Card className="items-center py-16 text-center">
+        <Loader2 className="size-8 animate-spin text-primary" />
+        <div>
+          <p className="font-semibold">Generating your quiz...</p>
+          <p className="text-sm text-muted-foreground">
+            Crafting questions for your industry and skills
+          </p>
+        </div>
+      </Card>
+    );
   }
   if (!quizData)
     return (
       <Card>
-        <CardHeader>
-          <CardTitle>Ready to test your knowledge?</CardTitle>
+        <CardHeader className="justify-items-center text-center">
+          <span className="icon-tile size-12">
+            <Brain className="size-5" />
+          </span>
+          <CardTitle className="mt-3 text-xl">
+            Ready to test your knowledge?
+          </CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-muted-foreground">
+          <p className="mx-auto max-w-md text-center text-muted-foreground">
             This quiz contains 10 questions specific to your industry and
             skills. Take your time and choose the best answer for each question.
           </p>
         </CardContent>
         <CardFooter>
-          <Button onClick={generateQuizFn} className="w-full">
+          <Button onClick={generateQuizFn} className="w-full" size="lg">
             Start Quiz
           </Button>
         </CardFooter>
       </Card>
     );
   const question = quizData[currentQuestion];
+  const progress = ((currentQuestion + 1) / quizData.length) * 100;
 
   return (
     <Card>
-      <CardHeader>
-        <CardTitle>
-          Question {currentQuestion + 1} of {quizData.length}
-        </CardTitle>
+      <CardHeader className="gap-3">
+        <div className="flex items-center justify-between">
+          <CardTitle className="text-sm font-medium text-muted-foreground">
+            Question {currentQuestion + 1} of {quizData.length}
+          </CardTitle>
+          <span className="text-xs text-muted-foreground">
+            {Math.round(progress)}%
+          </span>
+        </div>
+        <Progress value={progress} />
       </CardHeader>
-      <CardContent>
-        <p className="text-lg mb-2 font-medium">{question.question}</p>
+      <CardContent className="space-y-5">
+        <p className="text-lg font-semibold leading-snug md:text-xl">
+          {question.question}
+        </p>
         <RadioGroup
-          className="space-y-2"
+          className="gap-3"
           value={answer[currentQuestion]}
           onValueChange={handleAnswer}
         >
           {question.options.map((option, index) => (
-            <div key={index} className="flex items-center space-x-2">
+            <label
+              key={index}
+              htmlFor={`option-${index}`}
+              className="flex cursor-pointer items-center gap-3 rounded-xl border bg-background/40 p-4 transition-colors hover:border-primary/40 hover:bg-accent/40 has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/10"
+            >
               <RadioGroupItem value={option} id={`option-${index}`} />
-              <label htmlFor={`option-${index}`}>{option}</label>
-            </div>
+              <span className="text-sm md:text-base">{option}</span>
+            </label>
           ))}
         </RadioGroup>
         {showExplanation && (
-          <div className="bg-muted/50 p-4 mt-4 rounded-lg">
-            <p>Explanation: </p>
-            <p className="mt-4 text-muted-foreground">
-              {quizData[currentQuestion].explanation}
-            </p>
+          <div className="flex gap-3 rounded-xl border border-primary/20 bg-primary/5 p-4">
+            <Lightbulb className="mt-0.5 size-5 shrink-0 text-primary" />
+            <div>
+              <p className="font-medium">Explanation</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {quizData[currentQuestion].explanation}
+              </p>
+            </div>
           </div>
         )}
       </CardContent>
-      <CardFooter>
+      <CardFooter className="gap-3 border-t">
         <Button
+          variant="outline"
           onClick={() => setShowExplanation((prev) => !prev)}
           disabled={!answer[currentQuestion]}
         >
@@ -160,10 +188,12 @@ const Quiz = () => {
           onClick={handleNext}
         >
           {currentQuestion < quizData.length - 1 ? (
-            "Next Question"
+            <>
+              Next Question <ArrowRight />
+            </>
           ) : savingResult ? (
             <>
-              <Loader2 className=" h-4 w-4 animate-spin" />
+              <Loader2 className="h-4 w-4 animate-spin" />
               <span>Saving...</span>
             </>
           ) : (

@@ -3,26 +3,24 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 import Quiz from "../../_components/Quiz";
+import PageHeader from "@/components/custom/PageHeader";
 
 const MockInterviewPage = () => {
   return (
-    <div className="space-y-4 mt-4">
-      <div>
-        <Link href="/interview">
-          <Button variant={"link"} className="gap-2">
-            <ArrowLeft className="h-4 w-4" />
-            Back to Interview Prepration
-          </Button>
-        </Link>
+    <div className="mx-auto w-full max-w-3xl space-y-8">
+      <div className="space-y-4">
+        <Button asChild variant="ghost" size="sm" className="-ml-2 text-muted-foreground">
+          <Link href="/interview">
+            <ArrowLeft />
+            Back to Interview Preparation
+          </Link>
+        </Button>
 
-        <div>
-          <h1 className="text-4xl font-bold gradient-title gradient">
-            Mock Interview
-          </h1>
-          <p className="text-muted-foreground">
-            Test yor knowledge with industry-specific questions
-          </p>
-        </div>
+        <PageHeader
+          eyebrow="Mock Interview"
+          title="Test Your Knowledge"
+          description="Answer industry-specific questions and get instant feedback."
+        />
       </div>
 
       <Quiz />

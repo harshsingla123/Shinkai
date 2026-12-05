@@ -6,7 +6,7 @@ const ResumePage = async () => {
   const resume = await getResume();
 
   return (
-    <div className="w-full  px-4">
+    <div className="w-full">
       <ResumeBuilder initialContent={resume?.content} />
     </div>
   );

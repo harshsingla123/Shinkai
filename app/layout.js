@@ -1,12 +1,17 @@
-import { Geist, Geist_Mono, Inter } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import Header from "@/components/custom/Header";
+import Footer from "@/components/custom/Footer";
 import { ClerkProvider } from "@clerk/nextjs";
 import { dark } from "@clerk/ui/themes";
 import { Toaster } from "@/components/ui/sonner";
 
-const inter = Inter({ subsets: ["latin"] });
+const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+});
 
 export const metadata = {
   title: "Shinkai",
@@ -16,7 +21,9 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.className}`}>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} font-sans flex min-h-screen flex-col`}
+      >
         {/* Clerk Core 3: ClerkProvider goes inside <body>, not around <html> */}
         <ClerkProvider appearance={{ theme: dark }} afterSignOutUrl="/">
           <ThemeProvider
@@ -25,19 +32,15 @@ export default function RootLayout({ children }) {
             enableSystem
             disableTransitionOnChange
           >
-            {/* header */}
+            <div className="page-glow" aria-hidden />
             <Header />
 
-            <main className="min-h-screen mb-64">
-              <Toaster richColors />
+            <main className="flex-1">
+              <Toaster richColors position="top-center" />
               {children}
             </main>
-            {/* footer */}
-            <footer className="bg-muted/65 py-12">
-              <div className="container mx-auto text-center text-gray-200">
-                
-              </div>
-            </footer>
+
+            <Footer />
           </ThemeProvider>
         </ClerkProvider>
       </body>

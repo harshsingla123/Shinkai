@@ -14,101 +14,124 @@ import {
   GraduationCap,
   LayoutDashboard,
   PenBox,
-  StarsIcon,
+  Sparkles,
 } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
 } from "../ui/dropdown-menu";
 import { checkUser } from "@/lib/checkUser";
+
+const growthTools = [
+  {
+    href: "/resume",
+    icon: FileText,
+    title: "Build Resume",
+    description: "ATS-friendly resume editor",
+  },
+  {
+    href: "/ai-cover-letter",
+    icon: PenBox,
+    title: "Cover Letter",
+    description: "Tailored letters in seconds",
+  },
+  {
+    href: "/interview",
+    icon: GraduationCap,
+    title: "Interview Prep",
+    description: "Mock quizzes and progress",
+  },
+];
 
 const Header = async () => {
   await checkUser();
 
   return (
-    <div className="fixed top-0 border-b w-full flex items-center justify-between p-3 bg-background/80 backdrop-blur-md z-50 supports-[backdrop-filter]:bg-background/50">
-      <div>
-        <Link href={"/"}>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/70 backdrop-blur-xl supports-[backdrop-filter]:bg-background/50">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <Link href="/" className="flex items-center" aria-label="Shinkai home">
           <Image
-            className="cursor-pointer h-12 py-1 w-auto object-contain"
+            className="h-10 w-auto object-contain"
             src="/logo.png"
-            alt="logo"
+            alt="Shinkai"
             width={100}
             height={100}
+            priority
           />
         </Link>
-      </div>
 
-      <div className="flex items-center space-x-2 md:space-x-4">
-        <Show when="signed-out">
-          <SignInButton>
-            <Button variant={"outline"}>Sign In</Button>
-          </SignInButton>
-          <SignUpButton>
-            <Button>Sign Up</Button>
-          </SignUpButton>
-        </Show>
+        <nav className="flex items-center gap-2 md:gap-3">
+          <Show when="signed-out">
+            <SignInButton>
+              <Button variant="ghost">Sign In</Button>
+            </SignInButton>
+            <SignUpButton>
+              <Button>Get Started</Button>
+            </SignUpButton>
+          </Show>
 
-        <Show when="signed-in">
-          <Link href="/dashboard">
-            <Button variant={"outline"}>
-              <LayoutDashboard className="mr-2" />
-              <span className="hidden md:block">Industry Insights</span>
+          <Show when="signed-in">
+            <Button asChild variant="ghost">
+              <Link href="/dashboard">
+                <LayoutDashboard />
+                <span className="hidden md:inline">Industry Insights</span>
+              </Link>
             </Button>
-          </Link>
 
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button>
-                <StarsIcon className="mr-1" />
-                <span className="hidden md:block">Growth Tools</span>
-                <ChevronDown className="ml-1" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <DropdownMenuItem>
-                <Link
-                  href="/resume"
-                  className="flex items-center justify-center"
-                >
-                  <FileText className="mr-2" />
-                  <span className="mt-0.5">Build Resume</span>
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <Link
-                  href="/ai-cover-letter"
-                  className="flex items-center justify-center"
-                >
-                  <PenBox className="mr-2" />
-                  <span className="mt-0.5">Cover Letter</span>
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <Link
-                  href="/interview"
-                  className="flex items-center justify-center"
-                >
-                  <GraduationCap className="mr-2" />
-                  <span className="mt-0.5">Interview Prep</span>
-                </Link>
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-          <UserButton
-            appearance={{
-              elements: {
-                avatarBox: "h-10 w-10",
-                userButtonPopoverCard: "shadow-xl",
-                userPreviewMainIdentifier: "font-semibold",
-              },
-            }}
-          />
-        </Show>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button>
+                  <Sparkles />
+                  <span className="hidden md:inline">Growth Tools</span>
+                  <ChevronDown className="opacity-70" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-64 p-1.5">
+                <DropdownMenuLabel className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                  Growth Tools
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                {growthTools.map(({ href, icon: Icon, title, description }) => (
+                  <DropdownMenuItem
+                    key={href}
+                    asChild
+                    className="cursor-pointer gap-3 rounded-md p-2"
+                  >
+                    <Link href={href}>
+                      <span className="icon-tile size-8">
+                        <Icon className="size-4 text-primary" />
+                      </span>
+                      <span className="flex flex-col">
+                        <span className="text-sm font-medium">{title}</span>
+                        <span className="text-xs text-muted-foreground">
+                          {description}
+                        </span>
+                      </span>
+                    </Link>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+
+            <div className="ml-1 flex items-center">
+              <UserButton
+                appearance={{
+                  elements: {
+                    avatarBox: "h-9 w-9 ring-2 ring-primary/30",
+                    userButtonPopoverCard: "shadow-xl",
+                    userPreviewMainIdentifier: "font-semibold",
+                  },
+                }}
+              />
+            </div>
+          </Show>
+        </nav>
       </div>
-    </div>
+    </header>
   );
 };
 

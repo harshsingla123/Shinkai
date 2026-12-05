@@ -1,14 +1,6 @@
 "use client";
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { ChartPie } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ListChecks, Target, Trophy } from "lucide-react";
 import React from "react";
 
 const StatsCards = ({ assessments }) => {
@@ -35,58 +27,46 @@ const StatsCards = ({ assessments }) => {
       0
     );
   };
+
+  const stats = [
+    {
+      title: "Average Score",
+      value: `${getAverageScore()}%`,
+      hint: "Across all assessments",
+      icon: Trophy,
+    },
+    {
+      title: "Questions Practiced",
+      value: getTotalQuestions(),
+      hint: "Total questions answered",
+      icon: ListChecks,
+    },
+    {
+      title: "Latest Score",
+      value: `${getLatestAssessment()?.quizScore.toFixed(1) ?? 0}%`,
+      hint: "Most recent quiz",
+      icon: Target,
+    },
+  ];
+
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 w-full">
-      <div className="h-full">
-        <Card className="flex flex-col justify-between h-full">
-          <CardHeader className="flex justify-between items-center w-full">
-            <CardTitle className="flex w-full text-xl font-bold gradient-title gradient">
-              Average Score
+    <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-3">
+      {stats.map(({ title, value, hint, icon: Icon }) => (
+        <Card key={title} className="card-hover gap-4">
+          <CardHeader className="flex flex-row items-center justify-between">
+            <CardTitle className="text-sm font-medium text-muted-foreground">
+              {title}
             </CardTitle>
-            <ChartPie className={`h-6 w-6 -translate-y-1.5 `} />
+            <span className="icon-tile size-9">
+              <Icon className="size-4" />
+            </span>
           </CardHeader>
-          <CardContent className="flex flex-col space-y-4">
-            <div>
-              <h1 className="text-2xl font-bold">{getAverageScore()}%</h1>
-              <p className="text-muted-foreground">Across all assessments</p>
-            </div>
+          <CardContent>
+            <p className="text-3xl font-bold tracking-tight">{value}</p>
+            <p className="mt-1 text-xs text-muted-foreground">{hint}</p>
           </CardContent>
         </Card>
-      </div>
-      <div className="h-full">
-        <Card className="flex flex-col justify-between h-full">
-          <CardHeader className="flex justify-between items-center w-full">
-            <CardTitle className="flex w-full text-xl font-bold gradient-title gradient">
-              Question Practiced
-            </CardTitle>
-            <ChartPie className={`h-6 w-6 -translate-y-1.5 `} />
-          </CardHeader>
-          <CardContent className="flex flex-col space-y-4">
-            <div>
-              <h1 className="text-2xl font-bold">{getTotalQuestions()}</h1>
-              <p className="text-muted-foreground">TotalQuestions</p>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-      <div className="h-full">
-        <Card className="flex flex-col justify-between h-full">
-          <CardHeader className="flex justify-between items-center w-full">
-            <CardTitle className="flex w-full text-xl font-bold gradient-title gradient">
-              Latest Score
-            </CardTitle>
-            <ChartPie className={`h-6 w-6 -translate-y-1.5 `} />
-          </CardHeader>
-          <CardContent className="flex flex-col space-y-4">
-            <div>
-              <h1 className="text-2xl font-bold">
-                {getLatestAssessment().quizScore}%
-              </h1>
-              <p className="text-muted-foreground">Most Recent Quiz</p>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
+      ))}
     </div>
   );
 };

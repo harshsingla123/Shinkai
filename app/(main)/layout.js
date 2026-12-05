@@ -1,9 +1,8 @@
 import React from "react";
 
 const MainLayout = ({ children }) => {
-  //  redirect to onboarding page
   return (
-    <div className="flex h-full px-4 justify-center items-center mx-auto mt-20">
+    <div className="mx-auto w-full max-w-7xl px-4 pb-24 pt-28 sm:px-6 lg:px-8">
       {children}
     </div>
   );

@@ -1,30 +1,29 @@
 "use client";
 import {
   Brain,
+  CalendarClock,
   ChartColumnStacked,
   ChartPie,
   LineChart,
+  Lightbulb,
   TrendingDown,
   TrendingUp,
 } from "lucide-react";
-import { Nanum_Myeongjo } from "next/font/google";
 import React from "react";
 import { Badge } from "@/components/ui/badge";
 import { format, formatDistanceToNow } from "date-fns";
 import {
   Card,
-  CardAction,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import PageHeader from "@/components/custom/PageHeader";
 import {
   BarChart,
   Bar,
-  Rectangle,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -33,50 +32,26 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
-const data = [
-  {
-    name: "Page A",
-    uv: 4000,
-    pv: 2400,
-    amt: 2400,
-  },
-  {
-    name: "Page B",
-    uv: 3000,
-    pv: 1398,
-    amt: 2210,
-  },
-  {
-    name: "Page C",
-    uv: 2000,
-    pv: 9800,
-    amt: 2290,
-  },
-  {
-    name: "Page D",
-    uv: 2780,
-    pv: 3908,
-    amt: 2000,
-  },
-  {
-    name: "Page E",
-    uv: 1890,
-    pv: 4800,
-    amt: 2181,
-  },
-  {
-    name: "Page F",
-    uv: 2390,
-    pv: 3800,
-    amt: 2500,
-  },
-  {
-    name: "Page G",
-    uv: 3490,
-    pv: 4300,
-    amt: 2100,
-  },
-];
+// Sequential aqua ramp for min → median → max
+const SALARY_COLORS = {
+  min: "#1d6b78",
+  median: "#34b3bf",
+  max: "#86ecf2",
+};
+
+const StatCard = ({ title, icon: Icon, iconClassName, children }) => (
+  <Card className="card-hover h-full gap-4">
+    <CardHeader className="flex flex-row items-center justify-between">
+      <CardTitle className="text-sm font-medium text-muted-foreground">
+        {title}
+      </CardTitle>
+      <span className="icon-tile size-9">
+        <Icon className={`size-4 ${iconClassName ?? ""}`} />
+      </span>
+    </CardHeader>
+    <CardContent className="mt-auto space-y-3">{children}</CardContent>
+  </Card>
+);
 
 const DashboardView = ({ insights }) => {
   const salaryData = insights.salaryRanges.map((range) => ({
@@ -86,33 +61,33 @@ const DashboardView = ({ insights }) => {
     median: range.median / 1000,
   }));
 
-  const getdemandLevelColor = (demandLevel) => {
+  const getDemandLevelInfo = (demandLevel) => {
     switch (demandLevel.toLowerCase()) {
       case "high":
-        return "bg-green-500";
+        return { value: 90, color: "bg-success" };
       case "medium":
-        return "bg-yellow-500";
+        return { value: 60, color: "bg-warning" };
       case "low":
-        return "bg-red-500";
+        return { value: 30, color: "bg-destructive" };
       default:
-        return "bg-gray-500";
+        return { value: 0, color: "bg-muted-foreground" };
     }
   };
 
   const getMarketOutlookInfo = (marketOutlook) => {
     switch (marketOutlook.toLowerCase()) {
       case "positive":
-        return { icon: TrendingUp, color: "text-green-500" };
+        return { icon: TrendingUp, color: "text-success" };
       case "neutral":
-        return { icon: LineChart, color: "text-yellow-500" };
+        return { icon: LineChart, color: "text-warning" };
       case "negative":
-        return { icon: TrendingDown, color: "text-red-500" };
+        return { icon: TrendingDown, color: "text-destructive" };
       default:
-        return { icon: LineChart, color: "text-gray-500" };
+        return { icon: LineChart, color: "text-muted-foreground" };
     }
   };
 
-  const demandLevelColor = getdemandLevelColor(insights.demandLevel);
+  const demandLevel = getDemandLevelInfo(insights.demandLevel);
 
   const OutlookIcon = getMarketOutlookInfo(insights.marketOutlook).icon;
   const outlookColor = getMarketOutlookInfo(insights.marketOutlook).color;
@@ -123,175 +98,194 @@ const DashboardView = ({ insights }) => {
     { addSuffix: true }
   );
   return (
-    <div className="space-y-5 mb-72 sm:mb-16 ">
-      <div>
-        <Badge variant="outline">Last Updated: {lastUpdatedDate}</Badge>
-      </div>
+    <div className="space-y-8">
+      <PageHeader
+        eyebrow="Dashboard"
+        title="Industry Insights"
+        description="Live market signals, salary ranges and skills for your industry."
+        actions={
+          <Badge variant="outline" className="gap-1.5 px-3 py-1 text-xs">
+            <CalendarClock className="size-3.5" />
+            Last updated {lastUpdatedDate}
+          </Badge>
+        }
+      />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 h-full">
-        <div className="h-full">
-          <Card className="flex flex-col justify-between h-full ">
-            <CardHeader className="flex justify-between items-center w-full">
-              <CardTitle className="flex w-full text-xl font-bold gradient-title gradient">
-                Market Outlook
-              </CardTitle>
-              <OutlookIcon
-                className={`h-6 w-6 ${outlookColor} -translate-y-1.5 `}
-              />
-            </CardHeader>
-            <CardContent className="flex flex-col space-y-4">
-              <div className="text-3xl font-bold">{insights.marketOutlook}</div>
-              <div className="text-muted-foreground text-xs">
-                Next Update {nextUpdateDistance}
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        <div className="h-full">
-          <Card className="flex flex-col justify-between h-full">
-            <CardHeader className="flex justify-between items-center w-full">
-              <CardTitle className="flex w-full text-xl font-bold gradient-title gradient">
-                Industry Growth
-              </CardTitle>
-              <ChartPie className={`h-6 w-6 -translate-y-1.5 `} />
-            </CardHeader>
-            <CardContent className="flex flex-col space-y-4">
-              <div className="text-3xl font-bold">
-                {insights.growthRate.toFixed(1)}%
-              </div>
-              <div className="text-muted-foreground text-xs">
-                <Progress value={insights.growthRate} />
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        <div className="h-full">
-          <Card className="flex flex-col justify-between h-full">
-            <CardHeader className="flex justify-between items-center w-full">
-              <CardTitle className="flex w-full text-xl font-bold gradient-title gradient">
-                Demand Level
-              </CardTitle>
-              <ChartColumnStacked className={`h-6 w-6  -translate-y-1.5 `} />
-            </CardHeader>
-            <CardContent className="flex flex-col space-y-4">
-              <div className="text-3xl font-bold">{insights.demandLevel}</div>
-              <div className="text-muted-foreground text-xs">
-                <Progress className={`${demandLevelColor} w-full`} />
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        <div className="h-full">
-          <Card className="flex flex-col justify-between h-full">
-            <CardHeader className="flex justify-between items-center w-full">
-              <CardTitle className="flex w-full text-xl font-bold gradient-title gradient">
-                Top Skills
-              </CardTitle>
-              <Brain className={`h-6 w-6 -translate-y-1.5 `} />
-            </CardHeader>
-            <CardContent className="flex w-full flex-wrap gap-2 ">
-              {insights.topSkills.map((skill) => {
-                return (
-                  <Badge variant="secondary" key={skill}>
-                    {skill}
-                  </Badge>
-                );
-              })}
-            </CardContent>
-          </Card>
-        </div>
-      </div>
-
-      <div className="h-[600px]  p-10  border rounded-2xl space-y-4 ">
-        <div>
-          <h1 className="font-bold text-lg">Salary Ranges by Role</h1>
-          <p className="text-muted-foreground">
-            Display minimum, average, and maximum salary ranges (in thousands)
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <StatCard
+          title="Market Outlook"
+          icon={OutlookIcon}
+          iconClassName={outlookColor}
+        >
+          <div className={`text-3xl font-bold tracking-tight ${outlookColor}`}>
+            {insights.marketOutlook}
+          </div>
+          <p className="text-xs text-muted-foreground">
+            Next update {nextUpdateDistance}
           </p>
-        </div>
+        </StatCard>
 
-        <div className="h-[90%]">
-          <ResponsiveContainer className="pb-10" width="100%" height="100%">
-            <BarChart data={salaryData}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" />
-              <YAxis />
-              <Tooltip
-                content={({ active, payload, label }) => {
-                  if (active && payload && payload.length) {
-                    return (
-                      <div className="bg-background border p-2 rounded-md shadow-md">
-                        <p className="text-sm font-bold">{label}</p>
-                        {payload.map((item, index) => (
-                          <p key={index} className="text-xs">
-                            {item.name}: ${item.value}K
-                          </p>
-                        ))}
-                      </div>
-                    );
-                  }
-                }}
-              />
-              <Legend />
-
-              <Bar dataKey="min" fill="#94a3b8" name="Min Salary (K)" />
-              <Bar dataKey="median" fill="#64748b" name="Median Salary (K)" />
-              <Bar dataKey="max" fill="#475569" name="Max Salary (K)" />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-20 h-fit">
-          <div className="h-full">
-            <Card className="flex flex-col justify-between h-full">
-              <CardHeader className="flex justify-between items-center w-full">
-                <CardTitle className="flex flex-col w-full">
-                  <h2 className="font-bold text-lg">Key Industry Trends</h2>
-                  <p className="text-muted-foreground text-sm">
-                    Current trends shaping the industry
-                  </p>
-                </CardTitle>
-                <Brain className={`h-6 w-6 -translate-y-1.5 `} />
-              </CardHeader>
-              <CardContent className="flex flex-col w-full gap-2 ">
-                <ul className="space-y-2">
-                  {insights.keyTrends.map((trend, index) => (
-                    <li key={index} className="flex items-start gap-2">
-                      <div className="h-2 w-2 bg-primary rounded-full mt-2"></div>
-                      <span>{trend}</span>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
+        <StatCard title="Industry Growth" icon={ChartPie}>
+          <div className="text-3xl font-bold tracking-tight">
+            {insights.growthRate.toFixed(1)}%
           </div>
+          <Progress value={insights.growthRate} />
+        </StatCard>
 
-          <div className="h-full">
-            <Card className="flex flex-col h-full">
-              <CardHeader className="flex justify-between items-center w-full">
-                <CardTitle className="flex flex-col w-full">
-                  <h2 className="font-bold text-lg">Recommended SKills</h2>
-                  <p className="text-muted-foreground text-sm">
-                    Skills to consider developing
-                  </p>
-                </CardTitle>
-                <Brain className={`h-6 w-6 -translate-y-1.5 `} />
-              </CardHeader>
-              <CardContent className="flex flex-col w-full gap-2 ">
-                <div>
-                  {insights.recommendedSkills.map((trend, index) => (
-                    <Badge key={index} variant="outline" className="space-y-2">
-                      <span>{trend}</span>
-                    </Badge>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+        <StatCard title="Demand Level" icon={ChartColumnStacked}>
+          <div className="text-3xl font-bold tracking-tight">
+            {insights.demandLevel}
           </div>
-        </div>
+          <Progress
+            value={demandLevel.value}
+            indicatorClassName={demandLevel.color}
+          />
+        </StatCard>
+
+        <StatCard title="Top Skills" icon={Brain}>
+          <div className="flex flex-wrap gap-1.5">
+            {insights.topSkills.map((skill) => (
+              <Badge variant="secondary" key={skill}>
+                {skill}
+              </Badge>
+            ))}
+          </div>
+        </StatCard>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-lg">Salary Ranges by Role</CardTitle>
+          <CardDescription>
+            Minimum, median and maximum salaries (in thousands)
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="h-[420px] w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={salaryData} barGap={4}>
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  stroke="currentColor"
+                  strokeOpacity={0.08}
+                  vertical={false}
+                />
+                <XAxis
+                  dataKey="name"
+                  tickLine={false}
+                  axisLine={false}
+                  tick={{ fill: "currentColor", fontSize: 12, opacity: 0.6 }}
+                />
+                <YAxis
+                  tickLine={false}
+                  axisLine={false}
+                  tick={{ fill: "currentColor", fontSize: 12, opacity: 0.6 }}
+                />
+                <Tooltip
+                  cursor={{ fill: "currentColor", fillOpacity: 0.05 }}
+                  content={({ active, payload, label }) => {
+                    if (active && payload && payload.length) {
+                      return (
+                        <div className="rounded-lg border bg-popover px-3 py-2 text-popover-foreground shadow-lg">
+                          <p className="mb-1 text-sm font-semibold">{label}</p>
+                          {payload.map((item, index) => (
+                            <p
+                              key={index}
+                              className="flex items-center gap-2 text-xs text-muted-foreground"
+                            >
+                              <span
+                                className="size-2 rounded-full"
+                                style={{ background: item.color }}
+                              />
+                              {item.name}:{" "}
+                              <span className="font-medium text-foreground">
+                                ${item.value}K
+                              </span>
+                            </p>
+                          ))}
+                        </div>
+                      );
+                    }
+                    return null;
+                  }}
+                />
+                <Legend
+                  iconType="circle"
+                  iconSize={8}
+                  wrapperStyle={{ fontSize: 12, paddingTop: 12 }}
+                />
+
+                <Bar
+                  dataKey="min"
+                  fill={SALARY_COLORS.min}
+                  name="Min Salary (K)"
+                  radius={[4, 4, 0, 0]}
+                />
+                <Bar
+                  dataKey="median"
+                  fill={SALARY_COLORS.median}
+                  name="Median Salary (K)"
+                  radius={[4, 4, 0, 0]}
+                />
+                <Bar
+                  dataKey="max"
+                  fill={SALARY_COLORS.max}
+                  name="Max Salary (K)"
+                  radius={[4, 4, 0, 0]}
+                />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </CardContent>
+      </Card>
+
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <Card className="h-full">
+          <CardHeader className="flex flex-row items-start justify-between">
+            <div className="space-y-1.5">
+              <CardTitle className="text-lg">Key Industry Trends</CardTitle>
+              <CardDescription>Current trends shaping the industry</CardDescription>
+            </div>
+            <span className="icon-tile size-9">
+              <TrendingUp className="size-4" />
+            </span>
+          </CardHeader>
+          <CardContent>
+            <ul className="space-y-3">
+              {insights.keyTrends.map((trend, index) => (
+                <li key={index} className="flex items-start gap-3 text-sm">
+                  <span className="bg-brand mt-1.5 size-2 shrink-0 rounded-full" />
+                  <span className="leading-relaxed">{trend}</span>
+                </li>
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
+
+        <Card className="h-full">
+          <CardHeader className="flex flex-row items-start justify-between">
+            <div className="space-y-1.5">
+              <CardTitle className="text-lg">Recommended Skills</CardTitle>
+              <CardDescription>Skills to consider developing</CardDescription>
+            </div>
+            <span className="icon-tile size-9">
+              <Lightbulb className="size-4" />
+            </span>
+          </CardHeader>
+          <CardContent>
+            <div className="flex flex-wrap gap-2">
+              {insights.recommendedSkills.map((skill, index) => (
+                <Badge
+                  key={index}
+                  variant="outline"
+                  className="border-primary/30 bg-primary/5 px-3 py-1 text-sm"
+                >
+                  {skill}
+                </Badge>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
       </div>
     </div>
   );

@@ -302,18 +302,28 @@ const ResumeBuilder = ({ initialContent }) => {
   };
 
   return (
-    <div className="w-full space-y-4">
-      <div className="flex flex-col md:flex-row md:justify-between md:items-center space-y-4">
-        <div>
-          <h1 className="text-4xl md:text-6xl font-bold gradient-title gradient">
+    <div className="w-full space-y-8">
+      <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <div className="space-y-2">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+            Resume
+          </p>
+          <h1 className="gradient-title text-3xl md:text-5xl">
             Resume Builder
           </h1>
-          <p>{updatedAt ? formatUpdatedAt(updatedAt) : "Not saved yet"}</p>
+          <p className="flex items-center gap-2 text-sm text-muted-foreground">
+            <span
+              className={`size-2 rounded-full ${
+                updatedAt ? "bg-success" : "bg-muted-foreground/50"
+              }`}
+            />
+            {updatedAt ? formatUpdatedAt(updatedAt) : "Not saved yet"}
+          </p>
         </div>
 
-        <div className="flex space-x-4">
+        <div className="flex flex-wrap gap-2">
           <Button
-            variant="destructive"
+            variant="outline"
             onClick={handleSubmit(onSubmit)}
             disabled={isSaving}
           >
@@ -356,62 +366,59 @@ const ResumeBuilder = ({ initialContent }) => {
           </TabsTrigger>
         </TabsList>
         <TabsContent value="edit">
-          <div className="w-full space-y-4 ">
+          <div className="mt-4 w-full space-y-6">
             <form onSubmit={handleSubmit(onSubmit)}>
-              <div className="space-y-4 w-full ">
-                <h1 className="font-bold text-2xl">Contact Information</h1>
-                <div className="grid grid-cols-1 md:grid-cols-2 w-full  space-y-4 bg-muted rounded-lg">
-                  <div className="space-y-4 p-4">
-                    <label className="text-sm font-bold">Email</label>
+              <div className="w-full space-y-5 rounded-xl border bg-card/50 p-5 md:p-6">
+                <h2 className="text-lg font-semibold">Contact Information</h2>
+                <div className="grid w-full grid-cols-1 gap-5 md:grid-cols-2">
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium">Email</label>
                     <Input
                       {...register("contactInfo.email")}
                       type="email"
                       placeholder="example@email.com"
                       errors={errors.contactInfo?.email}
-                      className="mt-2"
                     />
 
                     {errors.contactInfo?.email && (
-                      <p className="text-red-500">
+                      <p className="text-sm text-destructive">
                         {errors.contactInfo.email.message}
                       </p>
                     )}
                   </div>
 
-                  <div className="space-y-4 p-4">
-                    <label className="text-sm font-bold">Mobile Number</label>
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium">Mobile Number</label>
                     <Input
                       {...register("contactInfo.mobile")}
                       type="mobile"
                       placeholder="+91 9923456XXX"
                       errors={errors.contactInfo?.mobile}
-                      className="mt-2"
                     />
 
                     {errors.contactInfo?.mobile && (
-                      <p className="text-red-500">
+                      <p className="text-sm text-destructive">
                         {errors.contactInfo.mobile.message}
                       </p>
                     )}
                   </div>
-                  <div className="space-y-4 p-4">
-                    <label className="text-sm font-bold">Linkedin URL</label>
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium">Linkedin URL</label>
                     <Input
                       {...register("contactInfo.linkedin")}
                       type="linkedin"
                       placeholder="https://linkedin.com/in/john-doe"
                       errors={errors.contactInfo?.linkedin}
-                      className="mt-2"
                     />
 
                     {errors.contactInfo?.linkedin && (
-                      <p className="text-red-500">
+                      <p className="text-sm text-destructive">
                         {errors.contactInfo.linkedin.message}
                       </p>
                     )}
                   </div>
-                  <div className="space-y-4 p-4">
-                    <label className="text-sm font-bold">
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium">
                       Twitter/X Profile
                     </label>
                     <Input
@@ -419,11 +426,10 @@ const ResumeBuilder = ({ initialContent }) => {
                       type="twitter"
                       placeholder="https://x.com/johndoe"
                       errors={errors.contactInfo?.twitter}
-                      className="mt-2"
                     />
 
                     {errors.contactInfo?.twitter && (
-                      <p className="text-red-500">
+                      <p className="text-sm text-destructive">
                         {errors.contactInfo.twitter.message}
                       </p>
                     )}
@@ -432,15 +438,15 @@ const ResumeBuilder = ({ initialContent }) => {
               </div>
             </form>
 
-            <div className="space-y-4 w-full">
-              <h1 className="font-bold text-2xl">Professional Summary</h1>
-              <div className="w-full  space-y-4">
+            <div className="w-full space-y-4 rounded-xl border bg-card/50 p-5 md:p-6">
+              <h2 className="text-lg font-semibold">Professional Summary</h2>
+              <div className="w-full">
                 <Textarea
                   {...register("summary")}
                   type="summary"
                   placeholder="Write your Professional Summary..."
                   errors={errors.summary}
-                  className="mt-2 h-[200px] resize-none"
+                  className="h-[180px] resize-none"
                 />
               </div>
             </div>
@@ -450,22 +456,22 @@ const ResumeBuilder = ({ initialContent }) => {
                 name="skills"
                 control={control}
                 render={({ field }) => (
-                  <div className="space-y-4 w-full">
-                    <h1 className="font-bold text-2xl">Skills</h1>
-                    <div className="w-full  space-y-4">
+                  <div className="w-full space-y-4 rounded-xl border bg-card/50 p-5 md:p-6">
+                    <h2 className="text-lg font-semibold">Skills</h2>
+                    <div className="w-full">
                       <Textarea
                         {...field}
                         type="skills"
                         placeholder="Write your Skills..."
                         errors={errors.skills}
-                        className="mt-2 h-[200px] resize-none"
+                        className="h-[180px] resize-none"
                       />
                     </div>
                   </div>
                 )}
               />
               {errors.skills && (
-                <p className="text-red-500">{errors.skills.message}</p>
+                <p className="text-sm text-destructive">{errors.skills.message}</p>
               )}
             </div>
             <div>
@@ -473,9 +479,9 @@ const ResumeBuilder = ({ initialContent }) => {
                 name="experience"
                 control={control}
                 render={({ field }) => (
-                  <div className="space-y-4 w-full">
-                    <h1 className="font-bold text-2xl">Work Experience</h1>
-                    <div className="w-full  space-y-4">
+                  <div className="w-full space-y-4 rounded-xl border bg-card/50 p-5 md:p-6">
+                    <h2 className="text-lg font-semibold">Work Experience</h2>
+                    <div className="w-full">
                       <EntryForm
                         type="experience"
                         entries={field.value}
@@ -486,7 +492,7 @@ const ResumeBuilder = ({ initialContent }) => {
                 )}
               />
               {errors.experience && (
-                <p className="text-red-500">{errors.experience.message}</p>
+                <p className="text-sm text-destructive">{errors.experience.message}</p>
               )}
             </div>
             <div>
@@ -494,9 +500,9 @@ const ResumeBuilder = ({ initialContent }) => {
                 name="education"
                 control={control}
                 render={({ field }) => (
-                  <div className="space-y-4 w-full">
-                    <h1 className="font-bold text-2xl">Education</h1>
-                    <div className="w-full  space-y-4">
+                  <div className="w-full space-y-4 rounded-xl border bg-card/50 p-5 md:p-6">
+                    <h2 className="text-lg font-semibold">Education</h2>
+                    <div className="w-full">
                       <EntryForm
                         type="education"
                         entries={field.value}
@@ -507,7 +513,7 @@ const ResumeBuilder = ({ initialContent }) => {
                 )}
               />
               {errors.education && (
-                <p className="text-red-500">{errors.education.message}</p>
+                <p className="text-sm text-destructive">{errors.education.message}</p>
               )}
             </div>
             <div>
@@ -515,9 +521,9 @@ const ResumeBuilder = ({ initialContent }) => {
                 name="projects"
                 control={control}
                 render={({ field }) => (
-                  <div className="space-y-4 w-full">
-                    <h1 className="font-bold text-2xl">Projects</h1>
-                    <div className="w-full  space-y-4">
+                  <div className="w-full space-y-4 rounded-xl border bg-card/50 p-5 md:p-6">
+                    <h2 className="text-lg font-semibold">Projects</h2>
+                    <div className="w-full">
                       <EntryForm
                         type="projects"
                         entries={field.value}
@@ -528,7 +534,7 @@ const ResumeBuilder = ({ initialContent }) => {
                 )}
               />
               {errors.projects && (
-                <p className="text-red-500">{errors.projects.message}</p>
+                <p className="text-sm text-destructive">{errors.projects.message}</p>
               )}
             </div>
           </div>
@@ -558,7 +564,7 @@ const ResumeBuilder = ({ initialContent }) => {
           )}
 
           {activeTab === "preview" && resumeMode !== "preview" && (
-            <div className="flex p-3 gap-2 items-center border-2 border-yellow-600 text-yellow-600 rounded mb-2">
+            <div className="mb-3 flex items-center gap-2 rounded-lg border border-warning/30 bg-warning/10 p-3 text-warning">
               <AlertTriangle className="h-5 w-5" />
               <span className="text-sm">
                 You will lose editied markdown if you update the form data.
@@ -566,7 +572,7 @@ const ResumeBuilder = ({ initialContent }) => {
             </div>
           )}
 
-          <div className="border rounded-lg ">
+          <div data-color-mode="dark">
             <MDEditor
               value={previewContent}
               onChange={setPreviewContent}

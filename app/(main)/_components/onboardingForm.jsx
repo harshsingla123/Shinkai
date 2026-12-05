@@ -67,13 +67,13 @@ const OnboardingForm = ({ industries }) => {
     router.refresh();
   };
   return (
-    <div className="max-w-2xl mx-auto ">
-      <Card>
-        <CardContent>
+    <div className="w-full">
+      <Card className="py-8 shadow-xl shadow-black/10">
+        <CardContent className="px-6 md:px-8">
           <form onSubmit={handleSubmit(onSubmit)}>
-            <div className="space-y-2 w-full ">
+            <div className="space-y-6 w-full">
               <div className="space-y-2 w-full ">
-                <Label className="font-semibold" htmlFor="industry">
+                <Label className="text-sm font-medium" htmlFor="industry">
                   Industry
                 </Label>
                 <Select
@@ -91,7 +91,6 @@ const OnboardingForm = ({ industries }) => {
                   <SelectContent>
                     {industries.map((industry) => (
                       <SelectItem
-                        className="flex justify-center"
                         key={industry.id}
                         value={industry.id}
                         onClick={() => setSelectedIndustry(industry)}
@@ -102,7 +101,7 @@ const OnboardingForm = ({ industries }) => {
                   </SelectContent>
                 </Select>
                 {errors.industry && (
-                  <span className="text-red-500">
+                  <span className="text-sm text-destructive">
                     {errors.industry.message}
                   </span>
                 )}
@@ -110,7 +109,7 @@ const OnboardingForm = ({ industries }) => {
 
               {watchIndustry && (
                 <div className="space-y-2">
-                  <Label className="font-semibold" htmlFor="subIndustry">
+                  <Label className="text-sm font-medium" htmlFor="subIndustry">
                     Sub Industry
                   </Label>
                   <Select
@@ -125,7 +124,6 @@ const OnboardingForm = ({ industries }) => {
                       {selectedIndustry?.subIndustries.map((subIndustry) => {
                         return (
                           <SelectItem
-                            className="flex justify-center"
                             key={subIndustry}
                             value={subIndustry}
                           >
@@ -136,7 +134,7 @@ const OnboardingForm = ({ industries }) => {
                     </SelectContent>
                   </Select>
                   {errors.subIndustry && (
-                    <span className="text-red-500">
+                    <span className="text-sm text-destructive">
                       {errors.subIndustry.message}
                     </span>
                   )}
@@ -144,7 +142,7 @@ const OnboardingForm = ({ industries }) => {
               )}
 
               <div className="space-y-2">
-                <Label className="font-semibold" htmlFor="experience">
+                <Label className="text-sm font-medium" htmlFor="experience">
                   Years of Experience
                 </Label>
                 <Input
@@ -156,16 +154,16 @@ const OnboardingForm = ({ industries }) => {
                   {...register("experience")}
                 />
                 {errors.experience && (
-                  <span className="text-red-500">
+                  <span className="text-sm text-destructive">
                     {errors.experience.message}
                   </span>
                 )}
               </div>
 
               <div className="space-y-2">
-                <Label className="font-semibold" htmlFor="skills">
+                <Label className="text-sm font-medium" htmlFor="skills">
                   Skills{"  "}
-                  <span className="text-muted-foreground text-sm">
+                  <span className="text-muted-foreground text-xs font-normal">
                     (Enter comma separated skills)
                   </span>
                 </Label>
@@ -177,12 +175,12 @@ const OnboardingForm = ({ industries }) => {
                 />
 
                 {errors.skills && (
-                  <span className="text-red-500">{errors.skills.message}</span>
+                  <span className="text-sm text-destructive">{errors.skills.message}</span>
                 )}
               </div>
 
               <div className="space-y-2">
-                <Label className="font-semibold" htmlFor="bio">
+                <Label className="text-sm font-medium" htmlFor="bio">
                   Professional Bio
                 </Label>
                 <Textarea
@@ -192,12 +190,12 @@ const OnboardingForm = ({ industries }) => {
                   {...register("bio")}
                 />
                 {errors.bio && (
-                  <span className="text-red-500">{errors.bio.message}</span>
+                  <span className="text-sm text-destructive">{errors.bio.message}</span>
                 )}
               </div>
 
               <Button
-                className="w-full mt-2"
+                className="w-full mt-2" size="lg"
                 type="submit"
                 disabled={updateLoading}
               >

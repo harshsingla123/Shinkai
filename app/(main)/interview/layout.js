@@ -1,20 +1,10 @@
 import React, { Suspense } from "react";
-import { BarLoader } from "react-spinners";
+import PageLoader from "@/components/custom/PageLoader";
 
 const layout = ({ children }) => {
   return (
-    <div className="md:px-3 h-full w-full -mb-72">
-      <Suspense
-        fallback={
-          <div>
-            <h1 className="text-4xl md:text-6xl font-bold gradient-title gradient">
-              Loading...
-            </h1>
-
-            <BarLoader color="gray" width={"100%"} className="mx-auto  mt-4" />
-          </div>
-        }
-      >
+    <div className="w-full">
+      <Suspense fallback={<PageLoader title="Interview Preparation" />}>
         {children}
       </Suspense>
     </div>

@@ -6,7 +6,15 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import useFetch from "@/hooks/use-fetch";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowLeft, Loader2 } from "lucide-react";
+import { ArrowLeft, Loader2, Sparkles } from "lucide-react";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import PageHeader from "@/components/custom/PageHeader";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React from "react";
@@ -55,94 +63,102 @@ const CoverLetterBuilder = () => {
   };
 
   return (
-    <div className="h-full w-full space-y-4">
-      <div>
-        <Button asChild variant={"link"}>
+    <div className="mx-auto w-full max-w-4xl space-y-8">
+      <div className="space-y-4">
+        <Button asChild variant="ghost" size="sm" className="-ml-2 text-muted-foreground">
           <Link href="/ai-cover-letter">
-            <span>
-              <ArrowLeft className="h-4 w-4" />
-            </span>
+            <ArrowLeft />
             Back to Cover Letters
           </Link>
         </Button>
-        <h1 className="text-6xl font-bold gradient-title gradient">
-          Create Cover Letter
-        </h1>
-        <p className="text-muted-foreground">
-          Generate a Tailored Cover Letter for Your Next Job Application
-        </p>
+        <PageHeader
+          eyebrow="Cover Letter"
+          title="Create Cover Letter"
+          description="Generate a tailored cover letter for your next job application."
+        />
       </div>
 
-      <div className="space-y-4 rounded-lg border p-4">
-        <form onSubmit={handleSubmit(onSubmit)}>
-          <div className="px-2">
-            <h1 className="text-lg font-bold">Job Details</h1>
-            <p className="text-muted-foreground">
-              Provide information about the position you are applying for
-            </p>
-          </div>
-
-          <div className="space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-2">
-              <div className="space-y-4 p-4">
-                <label className="text-sm font-bold">Company Name</label>
+      <Card>
+        <CardHeader className="border-b">
+          <CardTitle className="text-lg">Job Details</CardTitle>
+          <CardDescription>
+            Provide information about the position you are applying for
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <div className="space-y-2">
+                <label htmlFor="companyName" className="text-sm font-medium">
+                  Company Name
+                </label>
                 <Input
+                  id="companyName"
                   {...register("companyName")}
                   type="text"
                   placeholder="e.g. Google"
-                  className="mt-2"
                 />
 
                 {errors.companyName && (
-                  <p className="text-red-500">{errors.companyName.message}</p>
+                  <p className="text-sm text-destructive">
+                    {errors.companyName.message}
+                  </p>
                 )}
               </div>
-              <div className="space-y-4 p-4">
-                <label className="text-sm font-bold">Job Title</label>
+              <div className="space-y-2">
+                <label htmlFor="jobTitle" className="text-sm font-medium">
+                  Job Title
+                </label>
                 <Input
+                  id="jobTitle"
                   {...register("jobTitle")}
                   type="text"
                   placeholder="e.g. Frontend Developer"
-                  errors={errors.jobTitle}
-                  className="mt-2"
                 />
 
                 {errors.jobTitle && (
-                  <p className="text-red-500">{errors.jobTitle.message}</p>
+                  <p className="text-sm text-destructive">
+                    {errors.jobTitle.message}
+                  </p>
                 )}
               </div>
             </div>
 
-            <div className="space-y-4 w-full px-4">
-              <h1 className="text-sm font-bold">Job Description</h1>
-              <div className="w-full  space-y-4">
-                <Textarea
-                  {...register("jobDescription")}
-                  placeholder="Paste the job description here..."
-                  errors={errors.jobDescription}
-                  className="mt-2 h-[200px] resize-none"
-                />
-              </div>
+            <div className="space-y-2">
+              <label htmlFor="jobDescription" className="text-sm font-medium">
+                Job Description
+              </label>
+              <Textarea
+                id="jobDescription"
+                {...register("jobDescription")}
+                placeholder="Paste the job description here..."
+                className="h-[220px] resize-none"
+              />
 
               {errors.jobDescription && (
-                <p className="text-red-500">{errors.jobDescription.message}</p>
+                <p className="text-sm text-destructive">
+                  {errors.jobDescription.message}
+                </p>
               )}
             </div>
-            <div className="flex justify-end px-2">
-              <Button disabled={isSaving} type="submit">
+            <div className="flex justify-end">
+              <Button disabled={isSaving} type="submit" size="lg">
                 {isSaving ? (
                   <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    <Loader2 className="animate-spin" />
                     Generating...
                   </>
                 ) : (
-                  "Generate Cover Letter"
+                  <>
+                    <Sparkles />
+                    Generate Cover Letter
+                  </>
                 )}
               </Button>
             </div>
-          </div>
-        </form>
-      </div>
+          </form>
+        </CardContent>
+      </Card>
     </div>
   );
 };

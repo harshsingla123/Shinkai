@@ -1,14 +1,6 @@
 import HeroSection from "@/components/custom/Hero";
 import { features } from "@/data/features";
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { howItWorks } from "@/data/howItWorks";
 import { testimonial } from "@/data/testimonial";
 import Image from "next/image";
@@ -20,191 +12,199 @@ import {
 } from "@/components/ui/accordion";
 import { faqs } from "@/data/faqs";
 import { Button } from "@/components/ui/button";
-import { ChevronRight } from "lucide-react";
+import { ArrowRight, Quote } from "lucide-react";
 import Link from "next/link";
+
+const stats = [
+  { value: "50+", label: "Industries Covered" },
+  { value: "1000+", label: "Interview Questions" },
+  { value: "97%", label: "Success Rate" },
+  { value: "24/7", label: "AI Support" },
+];
+
+const SectionHeading = ({ eyebrow, title, description }) => (
+  <div className="mx-auto max-w-2xl text-center">
+    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+      {eyebrow}
+    </p>
+    <h2 className="gradient-title mt-3 text-3xl md:text-4xl">{title}</h2>
+    {description && (
+      <p className="mt-4 text-muted-foreground">{description}</p>
+    )}
+  </div>
+);
+
 export default function Home() {
   return (
-    <div className="relative -mb-64">
-      {/* Background Layer */}
-      <div className="grid-background flex mt-18"></div>
+    <div className="relative">
+      <HeroSection />
 
-      {/* Main Content */}
-      <div className="relative z-10 h-full items-center ">
-        <HeroSection />
-      </div>
+      {/* Features */}
+      <section id="features" className="scroll-mt-20 py-24 md:py-32">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow="Features"
+            title="Powerful Features for Your Career Growth"
+            description="Everything you need to land the next role, from market insight to the final interview."
+          />
 
-      <section id="features">
-        <div className="w-full mx-auto flex flex-col bg-[#050505] px-14 mt-4 py-24">
-          <h1 className="text-3xl font-bold mx-auto text-center mt-20">
-            Powerful Features For Your Career Growth
-          </h1>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 py-3 mt-20 space-x-5 space-y-5 gap-4">
+          <div className="mt-16 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {features.map((feature, index) => (
-              <div
-                key={index}
-                className="hover:scale-105 w-full h-full border-1 hover:border-gray-200 rounded-lg"
-              >
-                <Card className="h-full bg-[#050505]/80">
-                  <CardContent>
-                    <span className="flex justify-center">{feature.icon}</span>
-                    <h2 className="text-center font-bold">{feature.title}</h2>
-                    <p className="text-muted-foreground text-center">
-                      {feature.description}
-                    </p>
-                  </CardContent>
-                </Card>
-              </div>
+              <Card key={index} className="card-hover h-full gap-0 py-0">
+                <CardContent className="flex h-full flex-col gap-4 p-6">
+                  <span className="icon-tile">{feature.icon}</span>
+                  <h3 className="text-lg font-semibold">{feature.title}</h3>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {feature.description}
+                  </p>
+                </CardContent>
+              </Card>
             ))}
           </div>
         </div>
       </section>
 
-      <section>
-        <div className="w-full py-12 mx-auto flex flex-col  justify-center bg-muted/50 px-14">
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 py-18 mt-4 space-x-5 space-y-10 gap-4">
-            <div>
-              <h1 className="text-3xl font-bold mx-auto text-center ">50+</h1>
-              <p className="text-muted-foreground text-center mt-1">
-                Industries Covered
+      {/* Stats */}
+      <section className="border-y bg-muted/30">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-4 py-14 sm:px-6 md:grid-cols-4 lg:px-8">
+          {stats.map((stat) => (
+            <div key={stat.label} className="text-center">
+              <p className="text-brand text-4xl font-bold tracking-tight md:text-5xl">
+                {stat.value}
+              </p>
+              <p className="mt-2 text-sm text-muted-foreground">
+                {stat.label}
               </p>
             </div>
-            <div>
-              <h1 className="text-3xl font-bold mx-auto text-center ">1000+</h1>
-              <p className="text-muted-foreground text-center mt-1">
-                Interview Questions
-              </p>
-            </div>
-            <div>
-              <h1 className="text-3xl font-bold mx-auto text-center ">97%</h1>
-              <p className="text-muted-foreground text-center mt-1">
-                Sucess Rate
-              </p>
-            </div>
-            <div>
-              <h1 className="text-3xl font-bold mx-auto text-center ">24/7</h1>
-              <p className="text-muted-foreground text-center mt-1">
-                AI Support
-              </p>
-            </div>
-          </div>
+          ))}
         </div>
       </section>
 
-      <section>
-        <div className="w-full mx-auto flex flex-col bg-[#050505] px-14 py-24">
-          <h1 className="text-3xl font-bold mx-auto text-center mt-20">
-            How It Works
-          </h1>
-          <p className="text-muted-foreground text-center mt-2">
-            Four Simple Steps To Accelerate Your Career Growth
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 py-3 mt-20 space-x-5 space-y-10 gap-4">
+      {/* How it works */}
+      <section className="py-24 md:py-32">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow="How it works"
+            title="Four Simple Steps"
+            description="Accelerate your career growth with a guided, AI-assisted workflow."
+          />
+
+          <ol className="relative mt-16 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {/* connecting line on large screens */}
+            <div
+              aria-hidden
+              className="absolute left-0 right-0 top-6 hidden h-px bg-linear-to-r from-transparent via-border to-transparent lg:block"
+            />
             {howItWorks.map((item, index) => (
-              <div key={index} className="space-y-4">
-                <span className="flex justify-center">
-                  <div className="bg-muted rounded-full p-3">{item.icon}</div>
-                </span>
-                <h2 className="text-center font-bold">{item.title}</h2>
-                <p className="text-muted-foreground text-center">
+              <li key={index} className="relative flex flex-col items-center text-center">
+                <div className="relative flex size-12 items-center justify-center rounded-full border bg-background text-primary shadow-sm">
+                  {item.icon}
+                  <span className="bg-brand absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center rounded-full text-[10px] font-bold text-primary-foreground">
+                    {index + 1}
+                  </span>
+                </div>
+                <h3 className="mt-5 font-semibold">{item.title}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">
                   {item.description}
                 </p>
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      <section>
-        <div className="w-full py-22 mx-auto flex flex-col justify-center bg-muted/50 px-14">
-          <h1 className="text-3xl font-bold mx-auto text-center mt-20">
-            What Our User Says
-          </h1>
-          <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 py-3 mt-20 space-x-5 space-y-5 mb-12 gap-4">
+      {/* Testimonials */}
+      <section className="border-y bg-muted/30 py-24 md:py-32">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow="Testimonials"
+            title="What Our Users Say"
+          />
+
+          <div className="mt-16 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {testimonial.map((item, index) => (
-              <div
-                key={index}
-                className="h-full w-full bg-[#050505]/80 rounded-xl"
-              >
-                <Card className="h-full bg-[#050505]/80">
-                  <CardContent>
-                    <span className="flex justify-center">{item.icon}</span>
-
-                    <div className="flex items-center justify-start space-x-6">
-                      <div>
-                        <Image
-                          className="cursor-pointer h-12 w-auto object-contain rounded-full"
-                          src={item.image2}
-                          alt="logo"
-                          width={100}
-                          height={100}
-                        />
-                      </div>
-                      <div>
-                        <h2 className=" ">{item.author}</h2>
-                        <h2 className="text-muted-foreground">{item.role}</h2>
-                        <h2 className=" ">{item.company}</h2>
-                      </div>
+              <Card key={index} className="card-hover h-full gap-0 py-0">
+                <CardContent className="flex h-full flex-col gap-6 p-6">
+                  <Quote className="size-6 text-primary/60" />
+                  <p className="flex-1 leading-relaxed text-foreground/90">
+                    {item.quote}
+                  </p>
+                  <div className="flex items-center gap-3 border-t pt-5">
+                    <Image
+                      className="size-11 rounded-full object-cover ring-2 ring-primary/20"
+                      src={item.image2}
+                      alt={item.author}
+                      width={100}
+                      height={100}
+                    />
+                    <div className="text-sm">
+                      <p className="font-semibold">{item.author}</p>
+                      <p className="text-muted-foreground">
+                        {item.role} · {item.company}
+                      </p>
                     </div>
-
-                    <p className="text-muted-foreground relative mt-6">
-                      <span className="text-white font-extrabold text-2xl absolute -top-4">
-                        &quot;
-                      </span>
-                      {item.quote}
-                      <span className="text-white font-extrabold text-2xl absolute ml-1 -bottom-4">
-                        &quot;
-                      </span>
-                    </p>
-                  </CardContent>
-                </Card>
-              </div>
+                  </div>
+                </CardContent>
+              </Card>
             ))}
           </div>
         </div>
       </section>
 
-      <section>
-        <div className="w-full mx-auto flex flex-col bg-[#050505] px-14 pb-20 pt-12">
-          <h1 className="text-3xl font-bold mx-auto text-center mt-20">
-            Frequently Asked Questions
-          </h1>
-          <p className="text-muted-foreground text-center mt-2">
-            Find answers to common questions about our platform
-          </p>
+      {/* FAQ */}
+      <section className="py-24 md:py-32">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow="FAQ"
+            title="Frequently Asked Questions"
+            description="Find answers to common questions about our platform."
+          />
 
-          <div className="mt-10 flex flex-col ">
-            {faqs.map((faq, index) => (
-              <Accordion key={index} type="single" collapsible>
-                <AccordionItem value="item-1">
-                  <AccordionTrigger>{faq.question}</AccordionTrigger>
-                  <AccordionContent>{faq.answer}</AccordionContent>
-                </AccordionItem>
-              </Accordion>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <div className="w-full mx-auto flex flex-col gradient py-16 px-14  ">
-          <h1 className="text-3xl text-primary-foreground font-bold mx-auto text-center mt-20">
-            Ready To Accelerate Your Career?
-          </h1>
-          <p className="text-primary-foreground/50 text-center mt-2 max-w-md mx-auto">
-            Join thousands of professionals who are advancing their careers with
-            Shinkai
-          </p>
-
-          <Button
-            asChild
-            size={"lg"}
-            variant={"secondary"}
-            className="mx-auto mt-10 animate-bounce mb-18"
+          <Accordion
+            type="single"
+            collapsible
+            className="mt-12 rounded-xl border bg-card/50 px-6"
           >
-            <Link href="/onboarding">
-              Start Your Journey Today <ChevronRight />
-            </Link>
-          </Button>
+            {faqs.map((faq, index) => (
+              <AccordionItem key={index} value={`item-${index}`}>
+                <AccordionTrigger className="text-base hover:no-underline">
+                  {faq.question}
+                </AccordionTrigger>
+                <AccordionContent className="leading-relaxed text-muted-foreground">
+                  {faq.answer}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="px-4 pb-24 sm:px-6 lg:px-8">
+        <div className="bg-brand relative mx-auto max-w-6xl overflow-hidden rounded-3xl px-6 py-16 text-center md:py-20">
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-[radial-gradient(circle_at_30%_0%,rgba(255,255,255,0.35),transparent_60%)]"
+          />
+          <div className="relative">
+            <h2 className="text-3xl font-bold tracking-tight text-primary-foreground md:text-4xl">
+              Ready to Accelerate Your Career?
+            </h2>
+            <p className="mx-auto mt-4 max-w-md text-primary-foreground/75">
+              Join thousands of professionals who are advancing their careers
+              with Shinkai.
+            </p>
+
+            <Button
+              asChild
+              size="lg"
+              className="mt-8 bg-background text-foreground shadow-lg hover:bg-background/90"
+            >
+              <Link href="/onboarding">
+                Start Your Journey Today <ArrowRight />
+              </Link>
+            </Button>
+          </div>
         </div>
       </section>
     </div>

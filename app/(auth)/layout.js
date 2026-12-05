@@ -2,7 +2,7 @@ import React from "react";
 
 const layout = ({ children }) => {
   return (
-    <div className="h-screen flex mt-36 mb-10 items-center justify-center">
+    <div className="flex min-h-screen items-center justify-center px-4 pb-16 pt-28">
       {children}
     </div>
   );

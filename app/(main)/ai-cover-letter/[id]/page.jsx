@@ -7,7 +7,7 @@ import Link from "next/link";
 import useFetch from "@/hooks/use-fetch";
 import { getCoverLetter } from "@/actions/coverLetter";
 import MDEditor from "@uiw/react-md-editor";
-import { BarLoader } from "react-spinners";
+import PageHeader from "@/components/custom/PageHeader";
 
 const CoverLetter = () => {
   const [content, setContent] = useState("");
@@ -34,31 +34,37 @@ const CoverLetter = () => {
   }, [coverLetter]);
 
   return (
-    <div className="h-full w-full space-y-4">
+    <div className="h-full w-full space-y-8">
       {isFetching ? (
-        <div className="mt-4">
-          <h1 className="text-4xl md:text-6xl font-bold gradient-title gradient">
-            Generating...
-          </h1>
-          <BarLoader color="gray" width={"100%"} className="mx-auto mt-4" />
+        <div className="space-y-6">
+          <div className="space-y-3">
+            <div className="h-5 w-40 animate-pulse rounded bg-muted" />
+            <div className="h-12 w-2/3 animate-pulse rounded-lg bg-muted" />
+          </div>
+          <div className="h-[600px] animate-pulse rounded-xl border bg-muted/50" />
         </div>
       ) : (
         <>
-          <div>
-            <Button asChild variant={"link"}>
+          <div className="space-y-4">
+            <Button asChild variant="ghost" size="sm" className="-ml-2 text-muted-foreground">
               <Link href="/ai-cover-letter">
-                <span>
-                  <ArrowLeft className="h-4 w-4" />
-                </span>
+                <ArrowLeft />
                 Back to Cover Letters
               </Link>
             </Button>
-            <h1 className="text-4xl md:text-6xl font-bold gradient-title gradient">
-              {coverLetter?.jobTitle} at {coverLetter?.companyName}
-            </h1>
+            <PageHeader
+              eyebrow="Cover Letter"
+              title={
+                <>
+                  {coverLetter?.jobTitle}{" "}
+                  <span className="text-muted-foreground/70">at</span>{" "}
+                  {coverLetter?.companyName}
+                </>
+              }
+            />
           </div>
           {/* markdown editor here */}
-          <div className="border rounded-lg">
+          <div data-color-mode="dark">
             <MDEditor
               value={content}
               onChange={(val) => setContent(val || "")}

@@ -24,13 +24,17 @@ const OnboardingPage = async () => {
   }
 
   return (
-    <div className="w-full ">
-      <div className="space-y-2 mb-4 containter px-4">
-        <h1 className="text-4xl md:text-6xl font-bold gradient-title gradient">
-          Onboarding Form
+    <div className="mx-auto w-full max-w-2xl space-y-8">
+      <div className="space-y-3 text-center">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+          Welcome to Shinkai
+        </p>
+        <h1 className="gradient-title text-3xl md:text-5xl">
+          Complete Your Profile
         </h1>
-        <p className="text-muted-foreground">
-          Please tell us about your professional background and what drives you.
+        <p className="mx-auto max-w-lg text-muted-foreground">
+          Tell us about your professional background so we can personalize your
+          insights, resume and interview prep.
         </p>
       </div>
 
