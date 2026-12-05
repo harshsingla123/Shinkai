@@ -17,28 +17,29 @@ export async function updateUser(data) {
   if (!user) throw new Error("User not found");
 
   try {
-    console.log("AI check started");
-    const insights = await generateAIInsights(data.industry);
-    console.log("AI insights", insights);
+    // Only ask the AI when this industry has no insights yet. The AI call is
+    // slow (often 20s+) and can fail when Google is busy, so skip it when we can,
+    // and keep it outside the database transaction so it can't time it out.
+    const existing = await db.industryInsight.findUnique({
+      where: { industry: data.industry },
+    });
+    const insights = existing ? null : await generateAIInsights(data.industry);
+
     const result = await db.$transaction(
       async (tx) => {
-        // find if the industry exists
-        let industryInsight = await tx.industryInsight.findUnique({
-          where: {
-            industry: data.industry,
-          },
-        });
+        // upsert, in case another user created this industry meanwhile
+        const industryInsight = insights
+          ? await tx.industryInsight.upsert({
+              where: { industry: data.industry },
+              update: {},
+              create: {
+                industry: data.industry,
+                ...insights,
+                nextUpdatedAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), // 7 days from now
+              },
+            })
+          : existing;
 
-        // if industry not exist create it with default values - will replace with ai later
-        if (!industryInsight) {
-          industryInsight = await tx.industryInsight.create({
-            data: {
-              industry: data.industry,
-              ...insights,
-              nextUpdatedAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), // 7 days from now
-            },
-          });
-        }
         // update user with industry and values
         const updatedUser = await tx.user.update({
           where: {
@@ -63,8 +64,11 @@ export async function updateUser(data) {
     );
     return result;
   } catch (error) {
-    console.log("Error in updateUser", error.message);
-    throw new Error("Failed to Update Profile", { cause: error.message });
+    console.error("Error in updateUser", error.message);
+    // Include the reason so the error popup says what actually went wrong
+    throw new Error(`Failed to update profile: ${error.message}`, {
+      cause: error.message,
+    });
   }
 }
 

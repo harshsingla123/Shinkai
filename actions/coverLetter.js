@@ -2,10 +2,8 @@
 
 import { db } from "@/lib/prisma";
 import { auth } from "@clerk/nextjs/server";
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import { generateText } from "@/lib/gemini";
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 
 export async function generateCoverLetter(data) {
   const { userId } = await auth();
@@ -46,9 +44,7 @@ export async function generateCoverLetter(data) {
 
   // here we write generating covetter code in try and catch
   try {
-    const result = await model.generateContent(prompt);
-    const response = result.response;
-    const content = response.text(); // <- this gives the markdown output
+    const content = await generateText(prompt); // markdown output
 
     const newCoverLetter = await db.coverLetter.create({
       data: {

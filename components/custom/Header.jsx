@@ -1,7 +1,6 @@
 import React from "react";
 import {
-  SignedIn,
-  SignedOut,
+  Show,
   SignInButton,
   SignUpButton,
   UserButton,
@@ -43,16 +42,16 @@ const Header = async () => {
       </div>
 
       <div className="flex items-center space-x-2 md:space-x-4">
-        <SignedOut>
+        <Show when="signed-out">
           <SignInButton>
             <Button variant={"outline"}>Sign In</Button>
           </SignInButton>
           <SignUpButton>
             <Button>Sign Up</Button>
           </SignUpButton>
-        </SignedOut>
+        </Show>
 
-        <SignedIn>
+        <Show when="signed-in">
           <Link href="/dashboard">
             <Button variant={"outline"}>
               <LayoutDashboard className="mr-2" />
@@ -106,9 +105,8 @@ const Header = async () => {
                 userPreviewMainIdentifier: "font-semibold",
               },
             }}
-            afterSignOutUrl={"/"}
           />
-        </SignedIn>
+        </Show>
       </div>
     </div>
   );
