@@ -33,7 +33,7 @@ export default function Home() {
         <HeroSection />
       </div>
 
-      <section>
+      <section id="features">
         <div className="w-full mx-auto flex flex-col bg-[#050505] px-14 mt-4 py-24">
           <h1 className="text-3xl font-bold mx-auto text-center mt-20">
             Powerful Features For Your Career Growth

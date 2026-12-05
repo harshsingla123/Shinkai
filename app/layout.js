@@ -25,7 +25,8 @@ export default function RootLayout({ children }) {
           <ThemeProvider
             attribute="class"
             defaultTheme="dark"
-            enableSystemdisableTransitionOnChange
+            enableSystem
+            disableTransitionOnChange
           >
             {/* header */}
             <Header />
@@ -37,7 +38,7 @@ export default function RootLayout({ children }) {
             {/* footer */}
             <footer className="bg-muted/65 py-12">
               <div className="container mx-auto text-center text-gray-200">
-                <p>Made with ❤️ by Khushal</p>
+                
               </div>
             </footer>
           </ThemeProvider>

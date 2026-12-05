@@ -24,7 +24,8 @@ const StatsCards = ({ assessments }) => {
 
   const getLatestAssessment = () => {
     if (!assessments.length) return null;
-    return assessments[0];
+    // assessments are sorted oldest first
+    return assessments[assessments.length - 1];
   };
 
   const getTotalQuestions = () => {

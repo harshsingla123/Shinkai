@@ -1,16 +1,16 @@
-import { nullish, z } from "zod";
+import { z } from "zod";
 
+// zod v4 uses `error` for custom messages (`required_error` was removed)
 export const onboardingSchema = z.object({
-  industry: z.string({
-    required_error: "Industry is required",
-  }),
-  subIndustry: z.string({
-    required_error: "Sub Industry is required",
-  }),
+  industry: z.string({ error: "Industry is required" }).min(1, "Industry is required"),
+  subIndustry: z
+    .string({ error: "Sub Industry is required" })
+    .min(1, "Sub Industry is required"),
   bio: z.string().max(500).optional(),
   experience: z
     .string()
-    .transform((val) => parseInt(val, 10))
+    // empty input means "not provided" instead of NaN
+    .transform((val) => (val === "" ? undefined : parseInt(val, 10)))
     .pipe(
       z
         .number()

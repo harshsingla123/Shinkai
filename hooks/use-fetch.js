@@ -15,10 +15,13 @@ const useFetch = (cb) => {
       const response = await cb(...args);
       setData(response);
       setError(null);
+      return response;
     } catch (error) {
       setError(error);
       console.error("Error fetching data:", error);
       toast.error(error.message);
+      // Resolves to undefined on failure, so callers can check the result
+      return undefined;
     } finally {
       setLoading(false);
     }

@@ -64,13 +64,9 @@ const Quiz = () => {
 
   const finishQuiz = async () => {
     const score = calculateScore();
-    try {
-      await savingResultFn(quizData, answer, score);
-      toast.success("Quiz Completed!");
-    } catch (error) {
-      console.error("Error saving quiz result:", error);
-      toast.error(error.message || "Error saving quiz result");
-    }
+    // useFetch shows its own error toast and resolves to undefined on failure
+    const result = await savingResultFn(quizData, answer, score);
+    if (result) toast.success("Quiz Completed!");
   };
 
   const calculateScore = () => {

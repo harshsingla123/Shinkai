@@ -53,7 +53,7 @@ const HeroSection = () => {
         </Button>
 
         <Button
-          onClick={() => router.push("/about")}
+          onClick={() => router.push("/#features")}
           size="lg"
           variant="outline"
           className="px-8 cursor-pointer"

@@ -294,7 +294,7 @@ const DashboardView = ({ insights }) => {
               <CardContent className="flex flex-col w-full gap-2 ">
                 <div>
                   {insights.recommendedSkills.map((trend, index) => (
-                    <Badge variant="outline" className="space-y-2">
+                    <Badge key={index} variant="outline" className="space-y-2">
                       <span>{trend}</span>
                     </Badge>
                   ))}

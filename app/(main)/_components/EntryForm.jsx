@@ -97,10 +97,8 @@ const EntryForm = ({ type, entries, onChange }) => {
       return;
     }
 
-    await improveWithAIFn({
-      current: description,
-      type: type.toLowerCase(), // 'experience', 'education', or 'project'
-    });
+    // improveWithAi(current, type) takes two positional arguments
+    await improveWithAIFn(description, type.toLowerCase());
   };
 
   return (

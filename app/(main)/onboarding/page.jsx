@@ -8,16 +8,19 @@ import { industries } from "@/data/industries";
 const OnboardingPage = async () => {
   // check if user is already onboarded
 
+  // redirect() works by throwing, so it must not be called inside the try
+  // block, or the catch below would swallow it.
+  let isOnboarded = false;
   try {
-    const { isOnboarded } = await getUserOnboardingStatus();
-
-    if (isOnboarded) {
-      redirect("/dashboard");
-    }
+    ({ isOnboarded } = await getUserOnboardingStatus());
   } catch (error) {
     // Handle auth/db errors gracefully
     console.error("Error in onboarding check:", error.message);
-    redirect("/"); // stay here if error
+    redirect("/");
+  }
+
+  if (isOnboarded) {
+    redirect("/dashboard");
   }
 
   return (

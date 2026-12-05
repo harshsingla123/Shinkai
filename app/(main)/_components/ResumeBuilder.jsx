@@ -102,7 +102,8 @@ const ResumeBuilder = ({ initialContent }) => {
     if (activeTab === "edit" && resumeMode === "preview") {
       const timeout = setTimeout(() => {
         const newContent = getCombinedContent();
-        setPreviewContent(newContent || "");
+        // Keep the saved resume when the form is still empty
+        setPreviewContent(newContent || initialContent || "");
       }, 500);
 
       return () => clearTimeout(timeout);
@@ -113,30 +114,11 @@ const ResumeBuilder = ({ initialContent }) => {
     const fetchAndPrefill = async () => {
       setIsLoading(true);
       try {
+        // The resume is stored only as markdown (`content`), so there are no
+        // individual form fields to prefill; just show when it was last saved.
         const data = await getResume();
-        console.log("Fetched data:", data); // Debug log
-
-        if (data) {
-          const formData = {
-            contactInfo: {
-              email: data.contactInfo?.email || "",
-              mobile: data.contactInfo?.mobile || "",
-              linkedin: data.contactInfo?.linkedin || "",
-              twitter: data.contactInfo?.twitter || "",
-            },
-            summary: data.summary || "",
-            skills: data.skills || "",
-            education: data.education || [],
-            experience: data.experience || [],
-            projects: data.projects || [],
-          };
-
-          console.log("Resetting form with:", formData); // Debug log
-          reset(formData);
-
-          if (data.updatedAt) {
-            setUpdatedAt(data.updatedAt);
-          }
+        if (data?.updatedAt) {
+          setUpdatedAt(data.updatedAt);
         }
       } catch (error) {
         console.error("Error fetching resume:", error);
@@ -158,7 +140,7 @@ const ResumeBuilder = ({ initialContent }) => {
     if (contactInfo.twitter) parts.push(`🐦 [Twitter](${contactInfo.twitter})`);
 
     return parts.length > 0
-      ? `## <div align="center">${user.fullName}</div>
+      ? `## <div align="center">${user?.fullName ?? ""}</div>
         \n\n<div align="center">\n\n${parts.join(" | ")}\n\n</div>`
       : "";
   };

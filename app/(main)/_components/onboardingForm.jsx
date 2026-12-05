@@ -49,37 +49,22 @@ const OnboardingForm = ({ industries }) => {
   });
   const watchIndustry = watch("industry");
 
-  useEffect(() => {
-    if (updateResult?.success && !updateLoading) {
-      toast.success("User updated successfully");
-      router.push("/dashboard");
-      router.refresh();
-    }
-  }, [updateResult, updateLoading]);
-
   const onSubmit = async (values) => {
-    try {
-      const formattedIndustry = `${values.industry}-${values.subIndustry
-        .toLowerCase()
-        .replace(/ /g, "-")}`;
+    const formattedIndustry = `${values.industry}-${values.subIndustry
+      .toLowerCase()
+      .replace(/ /g, "-")}`;
 
-      await updateUserFn({
-        ...values,
-        industry: formattedIndustry,
-      });
+    const result = await updateUserFn({
+      ...values,
+      industry: formattedIndustry,
+    });
 
-      console.log("Form submitted");
-      toast.success("Form submitted successfully");
+    // useFetch already shows an error toast; stay on the form if saving failed
+    if (!result) return;
 
-      router.push("/dashboard");
-      router.refresh();
-
-      console.log("Ye values jati hai as data", values);
-    } catch (error) {
-      console.error("Error submitting form:", error.message);
-      toast.error("Error submitting form");
-      throw new Error("Failed to submit form");
-    }
+    toast.success("Profile updated successfully");
+    router.push("/dashboard");
+    router.refresh();
   };
   return (
     <div className="max-w-2xl mx-auto ">

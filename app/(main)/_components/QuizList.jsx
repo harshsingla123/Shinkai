@@ -36,7 +36,12 @@ const QuizList = ({ assessments }) => {
             <CardDescription className="mx-auto text-muted-foreground">
               Review your most recent quizzes performace
             </CardDescription>
-            <Button className="mx-auto mt-2">Start New Quiz</Button>
+            <Button
+              className="mx-auto mt-2"
+              onClick={() => router.push("/interview/mock")}
+            >
+              Start New Quiz
+            </Button>
           </CardHeader>
           <CardContent className="flex flex-col space-y-4">
             {assessments.map((assessment, index) => (
