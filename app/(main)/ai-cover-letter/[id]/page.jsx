@@ -14,7 +14,6 @@ const CoverLetter = () => {
   const params = useParams(); // { id: 'some-id' }
   const id = params?.id;
 
-  console.log("Client-side ID:", id);
 
   // Use useFetch to fetch cover letter by id
   const {

@@ -104,6 +104,7 @@ export async function getCoverLetters() {
       where: {
         userId: user.id,
       },
+      orderBy: { createdAt: "desc" }, // newest first
     });
     return coverLetters;
   } catch (error) {

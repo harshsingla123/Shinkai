@@ -40,7 +40,6 @@ const CoverLetterBuilder = () => {
     const result = await generateCoverLetter(values);
 
     toast.success("Cover letter saved successfully!");
-    console.log("Cover letter saved successfully!", result.id);
 
     if (result?.id) {
       router.push(`/ai-cover-letter/${result.id}`);

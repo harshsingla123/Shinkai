@@ -32,15 +32,6 @@ function formatUpdatedAt(date) {
   )}`;
 }
 
-const handleExportPDF = async () => {
-  const html2pdf = (await import("html2pdf.js")).default;
-
-  const element = document.getElementById("pdf-content");
-  if (!element) return;
-
-  html2pdf().from(element).save();
-};
-
 const ResumeBuilder = ({ initialContent }) => {
   const [updatedAt, setUpdatedAt] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -302,7 +293,6 @@ const ResumeBuilder = ({ initialContent }) => {
         .replace(/\n\s*\n/g, "\n\n") // Normalize multiple newlines to double newlines
         .trim();
 
-      console.log(previewContent, formattedContent);
       await saveResumeFn(previewContent);
       const updated = await getResume();
       if (updated?.updatedAt) setUpdatedAt(updated.updatedAt);

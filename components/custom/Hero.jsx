@@ -44,7 +44,6 @@ const HeroSection = () => {
         <Button
           onClick={() => {
             router.push("/onboarding");
-            console.log("clicked");
           }}
           size="lg"
           className="px-8 cursor-pointer"

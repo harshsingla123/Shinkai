@@ -79,7 +79,6 @@ const data = [
 ];
 
 const DashboardView = ({ insights }) => {
-  console.log("insights", insights);
   const salaryData = insights.salaryRanges.map((range) => ({
     name: range.role,
     min: range.min / 1000,
@@ -114,16 +113,6 @@ const DashboardView = ({ insights }) => {
   };
 
   const demandLevelColor = getdemandLevelColor(insights.demandLevel);
-  console.log("insights.demandLevel", insights.demandLevel);
-  console.log(
-    "getdemandLevelColor(insights.demandLevel)",
-    getdemandLevelColor(insights.demandLevel)
-  );
-  console.log(
-    "insights.demandLevel.toLowerCase()",
-    insights.demandLevel.toLowerCase()
-  );
-  console.log("demandLevelColor", demandLevelColor);
 
   const OutlookIcon = getMarketOutlookInfo(insights.marketOutlook).icon;
   const outlookColor = getMarketOutlookInfo(insights.marketOutlook).color;

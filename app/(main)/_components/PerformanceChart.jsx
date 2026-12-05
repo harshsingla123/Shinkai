@@ -62,7 +62,6 @@ const PerformanceChart = ({ assessments }) => {
 
   useEffect(() => {
     if (assessments && assessments.length > 0) {
-      console.log("Assessments: ", assessments); // ✅ log here
 
       const formattedData = assessments.map((assessment) => ({
         date: format(new Date(assessment.createdAt), "MM-dd"),

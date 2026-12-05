@@ -42,9 +42,11 @@ const CoverLetterList = () => {
     setDeletingId(id);
     try {
       await deleteCoverLetter(id);
+      toast.success("Cover letter deleted");
       await fetchCoverLetters();
     } catch (error) {
-      console.log("Error in handleDelete", error.message);
+      console.error("Error in handleDelete", error.message);
+      toast.error("Failed to delete cover letter");
     } finally {
       setDeletingId(null);
     }

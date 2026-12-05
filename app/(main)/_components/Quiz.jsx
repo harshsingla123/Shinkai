@@ -36,7 +36,6 @@ const Quiz = () => {
     setData: setResultData,
   } = useFetch(saveQuizResult);
 
-  console.log("quizData", resultData);
   useEffect(() => {
     if (quizData) {
       setAnswer(new Array(quizData.length).fill(null));
