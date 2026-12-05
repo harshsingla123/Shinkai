@@ -17,13 +17,27 @@ import { Input } from "@/components/ui/input";
 import { resumeSchema } from "@/app/lib/schema";
 import { Textarea } from "@/components/ui/textarea";
 import EntryForm from "./EntryForm";
-import MDEditor from "@uiw/react-md-editor";
+import dynamic from "next/dynamic";
 import { entriesToMarkdown } from "@/app/lib/helper";
+import { buildResumeDocument, cleanResumeHtml } from "@/app/lib/resumePdf";
 import { useUser } from "@clerk/nextjs";
 import useFetch from "@/hooks/use-fetch";
-import { getResume, saveResume } from "@/actions/resume";
+import { saveResume } from "@/actions/resume";
 import { toast } from "sonner";
 import { format } from "date-fns";
+
+// The markdown editor is a large package, so load it only when it's shown
+// instead of shipping it with the rest of the page.
+const MDEditor = dynamic(() => import("@uiw/react-md-editor"), {
+  ssr: false,
+  loading: () => (
+    <div className="h-[800px] animate-pulse rounded-md border bg-muted/50" />
+  ),
+});
+const MarkdownPreview = dynamic(
+  () => import("@uiw/react-md-editor").then((mod) => mod.default.Markdown),
+  { ssr: false }
+);
 
 function formatUpdatedAt(date) {
   return `Last Updated at ${format(
@@ -32,9 +46,10 @@ function formatUpdatedAt(date) {
   )}`;
 }
 
-const ResumeBuilder = ({ initialContent }) => {
-  const [updatedAt, setUpdatedAt] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
+const ResumeBuilder = ({ initialContent, initialUpdatedAt }) => {
+  // The page already loaded the resume on the server, so start from its
+  // save time instead of fetching it again in the browser.
+  const [updatedAt, setUpdatedAt] = useState(initialUpdatedAt ?? null);
 
   const [activeTab, setActiveTab] = useState("edit");
   const [resumeMode, setResumeMode] = useState("preview");
@@ -101,49 +116,26 @@ const ResumeBuilder = ({ initialContent }) => {
     }
   }, [formValues, activeTab, resumeMode]);
 
-  useEffect(() => {
-    const fetchAndPrefill = async () => {
-      setIsLoading(true);
-      try {
-        // The resume is stored only as markdown (`content`), so there are no
-        // individual form fields to prefill; just show when it was last saved.
-        const data = await getResume();
-        if (data?.updatedAt) {
-          setUpdatedAt(data.updatedAt);
-        }
-      } catch (error) {
-        console.error("Error fetching resume:", error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchAndPrefill();
-  }, [reset]);
-
   const getContactMarkdown = () => {
     const { contactInfo } = formValues;
+    // Show links as readable text (e.g. "linkedin.com/in/name"), which
+    // recruiters and ATS parsers can read even on a printed copy
+    const shortUrl = (url) =>
+      url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
     const parts = [];
-    if (contactInfo.email) parts.push(`📧 ${contactInfo.email}`);
-    if (contactInfo.mobile) parts.push(`📱 ${contactInfo.mobile}`);
+    if (contactInfo.email) parts.push(contactInfo.email);
+    if (contactInfo.mobile) parts.push(contactInfo.mobile);
     if (contactInfo.linkedin)
-      parts.push(`💼 [LinkedIn](${contactInfo.linkedin})`);
-    if (contactInfo.twitter) parts.push(`🐦 [Twitter](${contactInfo.twitter})`);
+      parts.push(`[${shortUrl(contactInfo.linkedin)}](${contactInfo.linkedin})`);
+    if (contactInfo.twitter)
+      parts.push(`[${shortUrl(contactInfo.twitter)}](${contactInfo.twitter})`);
 
     return parts.length > 0
-      ? `## <div align="center">${user?.fullName ?? ""}</div>
-        \n\n<div align="center">\n\n${parts.join(" | ")}\n\n</div>`
+      ? `# ${user?.fullName ?? ""}\n\n${parts.join(" | ")}`
       : "";
   };
 
-  /*************  ✨ Windsurf Command ⭐  *************/
-  /**
-   * Returns a single string containing the combined content of the resume
-   * from the form values, with each section separated by two newlines.
-   *
-   * @returns {string} The combined content of the resume
-   */
-  /*******  97ec971f-5424-4fbb-85e8-899d4f7fc27a  *******/
+  // Combines the form sections into one markdown resume
   const getCombinedContent = () => {
     const { summary, skills, education, experience, projects } = formValues;
 
@@ -160,113 +152,25 @@ const ResumeBuilder = ({ initialContent }) => {
     return sections.filter(Boolean).join("\n\n");
   };
 
-  // Helper function - same for all options
-  const formatContentForPDF = (markdownContent) => {
-    if (!markdownContent) return "<p>No content available</p>";
-
-    return markdownContent
-      .replace(/^## (.+)$/gm, "<h2>$1</h2>")
-      .replace(/^### (.+)$/gm, "<h3>$1</h3>")
-      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
-      .replace(
-        /<div align="center">([^<]+)<\/div>/g,
-        '<div class="center">$1</div>'
-      )
-      .replace(/\n\n/g, "</p><p>")
-      .replace(/\n/g, "<br>")
-      .split("</p><p>")
-      .map((paragraph) => `<p>${paragraph}</p>`)
-      .join("")
-      .replace(/<p><\/p>/g, "")
-      .replace(/<p><h/g, "<h")
-      .replace(/h><\/p>/g, "h>");
-  };
-
-  // Alternative Simpler Version - Using browser's native PDF save
+  // Opens a print-ready, one-page resume in a new tab and starts the browser's
+  // print dialog ("Save as PDF"). Uses the properly rendered markdown from the
+  // hidden #resume-pdf element, so bold text, bullets and links all work.
   const generatePDF = () => {
+    const rendered =
+      document.querySelector("#resume-pdf .wmde-markdown") ||
+      document.getElementById("resume-pdf");
+    if (!previewContent?.trim() || !rendered?.innerHTML.trim()) {
+      toast.error("Add some resume content before downloading");
+      return;
+    }
+
     setIsGenerating(true);
 
     try {
-      const htmlContent = `
-      <!DOCTYPE html>
-      <html>
-        <head>
-          <title>Resume - ${user?.fullName || "User"}</title>
-          <meta charset="UTF-8">
-          <style>
-            body {
-              font-family: 'Times New Roman', serif;
-              line-height: 1.6;
-              color: #000;
-              background: white;
-              padding: 20mm;
-              margin: 0;
-            }
-            h1 {
-              text-align: center;
-              font-size: 24px;
-              margin-bottom: 20px;
-              border-bottom: 2px solid #333;
-              padding-bottom: 10px;
-            }
-            h2 { 
-              font-size: 18px;
-              border-bottom: 1px solid #666; 
-              padding-bottom: 5px;
-              margin-top: 25px;
-              margin-bottom: 15px;
-            }
-            h3 {
-              font-size: 16px;
-              margin-top: 15px;
-              margin-bottom: 10px;
-            }
-            p {
-              margin-bottom: 10px;
-              text-align: justify;
-            }
-            .center { text-align: center; }
-            
-            .pdf-instructions {
-              position: fixed;
-              top: 20px;
-              left: 50%;
-              transform: translateX(-50%);
-              background: #007bff;
-              color: white;
-              padding: 15px 25px;
-              border-radius: 8px;
-              font-size: 14px;
-              box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-              z-index: 1000;
-              text-align: center;
-            }
-            
-            @media print {
-              .pdf-instructions { display: none; }
-              body { margin: 0; padding: 15mm; }
-              @page { margin: 15mm; size: A4; }
-            }
-          </style>
-          <script>
-            window.onload = function() {
-              // Show instructions first
-              setTimeout(() => {
-                if(confirm('Ready to download PDF?\\n\\nClick OK to open print dialog.\\nThen select "Save as PDF" as destination.')) {
-                  window.print();
-                }
-              }, 500);
-            }
-          </script>
-        </head>
-        <body>
-          <div class="pdf-instructions">
-            📄 To save as PDF: Press Ctrl+P → Select "Save as PDF" → Click Save
-          </div>
-          ${formatContentForPDF(previewContent)}
-        </body>
-      </html>
-    `;
+      const htmlContent = buildResumeDocument(
+        cleanResumeHtml(rendered.innerHTML),
+        user?.fullName
+      );
 
       // Create blob and open
       const blob = new Blob([htmlContent], { type: "text/html" });
@@ -293,9 +197,9 @@ const ResumeBuilder = ({ initialContent }) => {
         .replace(/\n\s*\n/g, "\n\n") // Normalize multiple newlines to double newlines
         .trim();
 
-      await saveResumeFn(previewContent);
-      const updated = await getResume();
-      if (updated?.updatedAt) setUpdatedAt(updated.updatedAt);
+      // saveResume returns the saved row, so no second request is needed
+      const saved = await saveResumeFn(previewContent);
+      if (saved?.updatedAt) setUpdatedAt(saved.updatedAt);
     } catch (error) {
       console.error("Save error:", error);
     }
@@ -580,19 +484,16 @@ const ResumeBuilder = ({ initialContent }) => {
               preview={resumeMode}
             />
           </div>
-          <div className="hidden">
-            <div id="resume-pdf">
-              <MDEditor.Markdown
-                source={previewContent}
-                style={{
-                  background: "white",
-                  color: "black",
-                }}
-              />
-            </div>
-          </div>
         </TabsContent>
       </Tabs>
+
+      {/* Rendered copy used by "Download PDF". Kept outside the tabs so it
+          exists whichever tab is open (inactive tab content is unmounted). */}
+      <div className="hidden" aria-hidden>
+        <div id="resume-pdf">
+          <MarkdownPreview source={previewContent || ""} />
+        </div>
+      </div>
     </div>
   );
 };

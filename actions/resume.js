@@ -3,6 +3,7 @@ import { db } from "@/lib/prisma";
 import { auth } from "@clerk/nextjs/server";
 import { generateText } from "@/lib/gemini";
 import { revalidatePath } from "next/cache";
+import { improvePrompt, normalizeBullets } from "@/app/lib/resumePrompt";
 
 
 export async function saveResume(content) {
@@ -60,11 +61,8 @@ export async function getResume() {
   });
   if (!user) throw new Error("User not found");
 
-  return await db.resume.findUnique({
-    where: {
-      userId: user.id,
-    },
-  });
+  // the resume was already loaded by the include above
+  return user.resume;
 }
 
 export async function improveWithAi(current, type) {
@@ -84,25 +82,10 @@ export async function improveWithAi(current, type) {
   });
   if (!user) throw new Error("User not found");
 
-  const prompt = `
-    As an expert resume writer, improve the following ${type} description for a ${user.industry} professional.
-    Make it more impactful, quantifiable, and aligned with industry standards.
-    Current content: "${current}"
-
-    Requirements:
-    1. Use action verbs
-    2. Include metrics and results where possible
-    3. Highlight relevant technical skills
-    4. Keep it concise but detailed
-    5. Focus on achievements over responsibilities
-    6. Use industry-specific keywords
-    
-    Format the response as a single paragraph without any additional text or explanations.
-  `;
+  const prompt = improvePrompt(current, type, user.industry);
 
   try {
-    const improvedContent = (await generateText(prompt)).trim();
-    return improvedContent;
+    return normalizeBullets(await generateText(prompt));
   } catch (error) {
     console.error("Error improving content:", error);
     throw new Error("Failed to improve content");
